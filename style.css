@@ -502,46 +502,35 @@ body.gallery-open { overflow: hidden; }
 .reveal:nth-child(3){animation-delay:.18s}
 .reveal:nth-child(4){animation-delay:.25s}
 
-/* =====================================
-   SMOOTH SCROLL REVEAL ANIMATION
-===================================== */
+/* SAFE SCROLL REVEAL FIX */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(55px);
-  filter: blur(8px);
-
-  transition:
-    opacity 0.9s ease,
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.9s ease;
-
-  will-change: opacity, transform, filter;
-}
-
-/* When element enters the screen */
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
-}
-
-/* Smooth stagger effect for cards */
-.skill-card.reveal,
-.service-card.reveal,
-.portfolio-item.reveal,
-.timeline-item.reveal {
-  transition-delay: 0.08s;
-}
-
-/* Reduced motion accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal.show {
     opacity: 1;
     transform: none;
     filter: none;
-    transition: none;
-  }
 }
 
+html.reveal-enabled .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(5px);
+    transition:
+        opacity .9s ease,
+        transform .9s ease,
+        filter .9s ease;
+}
+
+html.reveal-enabled .reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.reveal-enabled .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+    }
+}
