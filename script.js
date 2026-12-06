@@ -32,23 +32,46 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // 2. SMOOTH SCROLL
-  $$('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", event => {
-      const selector = link.getAttribute("href");
-      if (!selector || selector === "#") return;
 
-      const target = $(selector);
-      if (!target) return;
+// 4. SAFE SCROLL REVEAL ANIMATION
 
-      event.preventDefault();
-      target.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+const revealElements = document.querySelectorAll(".reveal");
 
-      history.replaceState(null, "", selector);
+if ("IntersectionObserver" in window) {
+
+    document.documentElement.classList.add("reveal-enabled");
+
+    const revealObserver = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+                revealObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.05,
+        rootMargin: "0px 0px 50px 0px"
     });
-  });
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("show");
+    });
+
+}
+
 
   // 3. CURRENT YEAR
   const currentYear = $("#currentYear");
