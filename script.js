@@ -446,3 +446,31 @@ if ("IntersectionObserver" in window) {
 
 
 });
+
+/* ADMIN LOGIN NAVBAR BUTTON */
+
+.nav-menu .admin-login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: 1px solid #c69a43;
+    border-radius: 30px;
+    color: #c69a43;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all .3s ease;
+}
+
+.nav-menu .admin-login-btn:hover {
+    background: #c69a43;
+    color: #171717;
+    transform: translateY(-2px);
+}
+
+.nav-menu .admin-login-btn.active {
+    background: #c69a43;
+    color: #171717;
+}
+
