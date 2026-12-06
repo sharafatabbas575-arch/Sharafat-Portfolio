@@ -7,659 +7,757 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // ========================================
-  // 1. SUPABASE CONNECTION
-  // ========================================
+    // ========================================
+    // 1. SUPABASE CONNECTION
+    // ========================================
 
-  const SUPABASE_URL =
-    "https://qdhowqjuebbftgdbzjdj.supabase.co";
+    const SUPABASE_URL =
+        "https://qdhowqjuebbftgdbzjdj.supabase.co";
 
-  const SUPABASE_KEY =
-    "sb_publishable_6Gqd_7yUkkhmU7VqG9bqcQ_FbJNPpAs";
+    const SUPABASE_KEY =
+        "sb_publishable_6Gqd_7yUkkhmU7VqG9bqcQ_FbJNPpAs";
 
-  const BUCKET = "portfolio-assets";
+    const BUCKET = "portfolio-assets";
 
-  const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  // ========================================
-  // 2. HTML ELEMENTS
-  // ========================================
-
-  const form = document.getElementById("uploadForm");
-  const titleInput = document.getElementById("title");
-  const categoryInput = document.getElementById("category");
-  const descriptionInput = document.getElementById("description");
-  const fileInput = document.getElementById("projectFile");
-  const publishInput = document.getElementById("isPublished");
-
-  const saveBtn = document.getElementById("saveBtn");
-  const cancelBtn = document.getElementById("cancelBtn");
-  const logoutBtn = document.getElementById("logoutBtn");
-
-  const message = document.getElementById("message");
-  const projectsGrid = document.getElementById("projectsGrid");
-  const loading = document.getElementById("loading");
-
-  const totalProjects = document.getElementById("totalProjects");
-  const publishedProjects = document.getElementById("publishedProjects");
-  const unpublishedProjects = document.getElementById("unpublishedProjects");
-
-  const formHeading = document.getElementById("formHeading");
-
-  // ========================================
-  // 3. VARIABLES
-  // ========================================
-
-  let projects = [];
-  let editingId = null;
-  let isSaving = false;
-
-  // ========================================
-  // 4. MESSAGE FUNCTION
-  // ========================================
-
-  function showMessage(text, type = "success") {
-
-    if (!message) return;
-
-    message.textContent = text;
-    message.className =
-      type === "error" ? "error-text" : "success-text";
-  }
-
-  // ========================================
-  // 5. ADMIN LOGIN CHECK
-  // ========================================
-
-  async function checkAdmin() {
-
-    try {
-
-      const { data, error } = await db.auth.getSession();
-
-      if (error || !data.session) {
-        window.location.replace("admin-login.html");
-        return false;
-      }
-
-      const { data: isAdmin, error: adminError } =
-        await db.rpc("is_portfolio_admin");
-
-      if (adminError || isAdmin !== true) {
-
-        await db.auth.signOut();
-
-        alert("Access denied! Admin permission required.");
-
-        window.location.replace("admin-login.html");
-
-        return false;
-      }
-
-      return true;
-
-    } catch (error) {
-
-      console.error("Authentication error:", error);
-
-      window.location.replace("admin-login.html");
-
-      return false;
-    }
-  }
-
-  // ========================================
-  // 6. LOAD PROJECTS FROM DATABASE
-  // ========================================
-
-  async function loadProjects() {
-
-    loading.style.display = "block";
-    projectsGrid.innerHTML = "";
-
-    try {
-
-      const { data, error } = await db
-        .from("projects")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (error) throw error;
-
-      projects = data || [];
-
-      updateStats();
-      renderProjects();
-
-    } catch (error) {
-
-      showMessage(
-        "Unable to load projects: " + error.message,
-        "error"
-      );
-
-    } finally {
-
-      loading.style.display = "none";
-    }
-  }
-
-  // ========================================
-  // 7. DASHBOARD STATISTICS
-  // ========================================
-
-  function updateStats() {
-
-    totalProjects.textContent = projects.length;
-
-    publishedProjects.textContent =
-      projects.filter(p => p.is_published).length;
-
-    unpublishedProjects.textContent =
-      projects.filter(p => !p.is_published).length;
-  }
-
-  // ========================================
-  // 8. DISPLAY PROJECTS
-  // ========================================
-
-  function renderProjects() {
-
-    projectsGrid.innerHTML = "";
-
-    if (!projects.length) {
-
-      const empty = document.createElement("p");
-
-      empty.className = "empty";
-      empty.textContent = "No projects uploaded yet.";
-
-      projectsGrid.appendChild(empty);
-
-      return;
+    if (!window.supabase) {
+        alert("Supabase library not loaded. Please refresh the page.");
+        return;
     }
 
-    projects.forEach(project => {
-
-      const card = document.createElement("article");
-      card.className = "project-card";
-
-      // Image or PDF preview
-      if (
-        project.media_type === "image" &&
-        project.file_url
-      ) {
-
-        const img = document.createElement("img");
-
-        img.src = project.file_url;
-        img.alt = project.title;
-        img.loading = "lazy";
-
-        card.appendChild(img);
-
-      } else {
-
-        const preview = document.createElement("div");
-
-        preview.className = "file-preview";
-        preview.textContent =
-          project.media_type === "pdf" ? "PDF" : "FILE";
-
-        card.appendChild(preview);
-      }
-
-      const info = document.createElement("div");
-      info.className = "project-info";
-
-      const heading = document.createElement("h3");
-      heading.textContent = project.title;
-
-      const category = document.createElement("p");
-      category.textContent = "Category: " + project.category;
-
-      const description = document.createElement("p");
-      description.textContent =
-        project.description || "No description";
-
-      const status = document.createElement("span");
-
-      status.className =
-        "status " +
-        (project.is_published ? "published" : "unpublished");
-
-      status.textContent =
-        project.is_published ? "Published" : "Unpublished";
-
-      const actions = document.createElement("div");
-      actions.className = "card-actions";
-
-      // Edit button
-      const editBtn = document.createElement("button");
-
-      editBtn.className = "secondary";
-      editBtn.textContent = "Edit";
-
-      editBtn.addEventListener("click", () => {
-        editProject(project.id);
-      });
-
-      // Publish button
-      const publishBtn = document.createElement("button");
-
-      publishBtn.className = "secondary";
-
-      publishBtn.textContent =
-        project.is_published ? "Unpublish" : "Publish";
-
-      publishBtn.addEventListener("click", () => {
-        togglePublish(project);
-      });
-
-      // Delete button
-      const deleteBtn = document.createElement("button");
-
-      deleteBtn.className = "danger";
-      deleteBtn.textContent = "Delete";
-
-      deleteBtn.addEventListener("click", () => {
-        deleteProject(project);
-      });
-
-      actions.append(editBtn, publishBtn, deleteBtn);
-
-      info.append(
-        heading,
-        category,
-        description,
-        status,
-        actions
-      );
-
-      card.appendChild(info);
-
-      projectsGrid.appendChild(card);
-    });
-  }
-
-  // ========================================
-  // 9. UPLOAD IMAGE OR PDF TO STORAGE
-  // ========================================
-
-  async function uploadFile(file) {
-
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-      "image/gif",
-      "application/pdf"
-    ];
-
-    if (!allowedTypes.includes(file.type)) {
-      throw new Error("Only JPG, PNG, WEBP, GIF and PDF allowed.");
-    }
-
-    const maxSize = 10 * 1024 * 1024;
-
-    if (file.size > maxSize) {
-      throw new Error("Maximum file size is 10 MB.");
-    }
-
-    const safeName = file.name.replace(
-      /[^a-zA-Z0-9._-]/g,
-      "_"
+    const db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
     );
 
-    const filePath =
-      "projects/" + crypto.randomUUID() + "-" + safeName;
+    // ========================================
+    // 2. HTML ELEMENTS
+    // ========================================
 
-    const { error } = await db.storage
-      .from(BUCKET)
-      .upload(filePath, file, {
-        upsert: false,
-        contentType: file.type
-      });
+    const form = document.getElementById("uploadForm");
 
-    if (error) throw error;
+    const titleInput = document.getElementById("title");
+    const categoryInput = document.getElementById("category");
+    const descriptionInput = document.getElementById("description");
+    const fileInput = document.getElementById("projectFile");
+    const publishInput = document.getElementById("isPublished");
 
-    const { data } = db.storage
-      .from(BUCKET)
-      .getPublicUrl(filePath);
+    const saveBtn = document.getElementById("saveBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
 
-    return {
-      url: data.publicUrl,
-      path: filePath,
-      type:
-        file.type === "application/pdf"
-          ? "pdf"
-          : "image"
-    };
-  }
+    const message = document.getElementById("message");
+    const projectsGrid = document.getElementById("projectsGrid");
+    const loading = document.getElementById("loading");
 
-  // ========================================
-  // 10. UPLOAD / UPDATE PROJECT
-  // ========================================
+    const totalProjects = document.getElementById("totalProjects");
+    const publishedProjects = document.getElementById("publishedProjects");
+    const unpublishedProjects = document.getElementById("unpublishedProjects");
 
-  form.addEventListener("submit", async event => {
+    const formHeading = document.getElementById("formHeading");
 
-    event.preventDefault();
+    // ========================================
+    // 3. VARIABLES
+    // ========================================
 
-    if (isSaving) return;
+    let projects = [];
+    let editingId = null;
+    let isSaving = false;
 
-    isSaving = true;
+    // ========================================
+    // 4. MESSAGE FUNCTION
+    // ========================================
 
-    saveBtn.disabled = true;
-    saveBtn.textContent = "Please wait...";
+    function showMessage(text, type = "success") {
 
-    showMessage("");
+        if (!message) return;
 
-    let newUploadedPath = null;
+        message.textContent = text;
 
-    try {
+        message.className =
+            type === "error"
+                ? "error-text"
+                : "success-text";
+    }
 
-      const title = titleInput.value.trim();
-      const category = categoryInput.value;
-      const description = descriptionInput.value.trim();
-      const isPublished = publishInput.checked;
-      const file = fileInput.files[0];
+    // ========================================
+    // 5. ADMIN AUTHENTICATION
+    // ========================================
 
-      if (!title || !category) {
-        throw new Error("Title and category are required.");
-      }
+    async function checkAdmin() {
 
-      if (!editingId && !file) {
-        throw new Error("Please select an image or PDF.");
-      }
+        try {
 
-      const payload = {
-        title: title,
-        category: category,
-        description: description,
-        is_published: isPublished
-      };
+            const { data, error } =
+                await db.auth.getSession();
 
-      let previousProject = null;
+            if (error || !data.session) {
 
-      if (editingId) {
-        previousProject = projects.find(
-          p => String(p.id) === String(editingId)
+                window.location.replace("admin-login.html");
+                return false;
+            }
+
+            const { data: isAdmin, error: adminError } =
+                await db.rpc("is_portfolio_admin");
+
+            if (adminError || isAdmin !== true) {
+
+                await db.auth.signOut();
+
+                alert("Access denied! Admin permission required.");
+
+                window.location.replace("admin-login.html");
+
+                return false;
+            }
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Authentication error:", error);
+
+            window.location.replace("admin-login.html");
+
+            return false;
+        }
+    }
+
+    // ========================================
+    // 6. LOAD PROJECTS
+    // ========================================
+
+    async function loadProjects() {
+
+        loading.style.display = "block";
+        projectsGrid.innerHTML = "";
+
+        try {
+
+            const { data, error } = await db
+                .from("projects")
+                .select("*")
+                .order("created_at", { ascending: false });
+
+            if (error) throw error;
+
+            projects = data || [];
+
+            updateStats();
+            renderProjects();
+
+        } catch (error) {
+
+            showMessage(
+                "Unable to load projects: " + error.message,
+                "error"
+            );
+
+        } finally {
+
+            loading.style.display = "none";
+        }
+    }
+
+    // ========================================
+    // 7. UPDATE STATISTICS
+    // ========================================
+
+    function updateStats() {
+
+        totalProjects.textContent = projects.length;
+
+        publishedProjects.textContent =
+            projects.filter(p => p.is_published === true).length;
+
+        unpublishedProjects.textContent =
+            projects.filter(p => p.is_published !== true).length;
+    }
+
+    // ========================================
+    // 8. DISPLAY PROJECTS
+    // ========================================
+
+    function renderProjects() {
+
+        projectsGrid.innerHTML = "";
+
+        if (!projects.length) {
+
+            const empty = document.createElement("p");
+
+            empty.className = "empty";
+            empty.textContent = "No projects uploaded yet.";
+
+            projectsGrid.appendChild(empty);
+
+            return;
+        }
+
+        projects.forEach(project => {
+
+            const card = document.createElement("article");
+
+            card.className = "project-card";
+
+            // IMAGE PREVIEW
+
+            if (
+                project.media_type === "image" &&
+                project.file_url
+            ) {
+
+                const img = document.createElement("img");
+
+                img.src = project.file_url;
+                img.alt = project.title;
+                img.loading = "lazy";
+
+                card.appendChild(img);
+
+            } else {
+
+                const preview = document.createElement("div");
+
+                preview.className = "file-preview";
+
+                preview.textContent =
+                    project.media_type === "pdf"
+                        ? "PDF"
+                        : "FILE";
+
+                card.appendChild(preview);
+            }
+
+            // PROJECT INFORMATION
+
+            const info = document.createElement("div");
+
+            info.className = "project-info";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent = project.title;
+
+            const category = document.createElement("p");
+
+            category.textContent =
+                "Category: " + project.category;
+
+            const description = document.createElement("p");
+
+            description.textContent =
+                project.description || "No description";
+
+            // STATUS
+
+            const status = document.createElement("span");
+
+            status.className =
+                "status " +
+                (project.is_published ? "published" : "unpublished");
+
+            status.textContent =
+                project.is_published ? "Published" : "Unpublished";
+
+            // ACTIONS
+
+            const actions = document.createElement("div");
+
+            actions.className = "card-actions";
+
+            // EDIT BUTTON
+
+            const editBtn = document.createElement("button");
+
+            editBtn.className = "secondary";
+            editBtn.textContent = "Edit";
+
+            editBtn.addEventListener("click", () => {
+                editProject(project.id);
+            });
+
+            // PUBLISH BUTTON
+
+            const publishBtn = document.createElement("button");
+
+            publishBtn.className = "secondary";
+
+            publishBtn.textContent =
+                project.is_published ? "Unpublish" : "Publish";
+
+            publishBtn.addEventListener("click", () => {
+                togglePublish(project);
+            });
+
+            // DELETE BUTTON
+
+            const deleteBtn = document.createElement("button");
+
+            deleteBtn.className = "danger";
+            deleteBtn.textContent = "Delete";
+
+            deleteBtn.addEventListener("click", () => {
+                deleteProject(project);
+            });
+
+            actions.append(
+                editBtn,
+                publishBtn,
+                deleteBtn
+            );
+
+            info.append(
+                heading,
+                category,
+                description,
+                status,
+                actions
+            );
+
+            card.appendChild(info);
+
+            projectsGrid.appendChild(card);
+        });
+    }
+
+    // ========================================
+    // 9. UPLOAD IMAGE OR PDF
+    // ========================================
+
+    async function uploadFile(file) {
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif",
+            "application/pdf"
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+
+            throw new Error(
+                "Only JPG, PNG, WEBP, GIF and PDF files are allowed."
+            );
+        }
+
+        const maxSize = 10 * 1024 * 1024;
+
+        if (file.size > maxSize) {
+
+            throw new Error(
+                "Maximum file size is 10 MB."
+            );
+        }
+
+        const safeName = file.name.replace(
+            /[^a-zA-Z0-9._-]/g,
+            "_"
         );
-      }
 
-      // Upload new file if selected
-      if (file) {
+        const filePath =
+            "projects/" +
+            crypto.randomUUID() +
+            "-" +
+            safeName;
 
-        const uploaded = await uploadFile(file);
+        const { error } = await db.storage
+            .from(BUCKET)
+            .upload(filePath, file, {
+                upsert: false,
+                contentType: file.type
+            });
 
-        newUploadedPath = uploaded.path;
+        if (error) throw error;
 
-        payload.file_url = uploaded.url;
-        payload.storage_path = uploaded.path;
-        payload.media_type = uploaded.type;
-      }
+        const { data } = db.storage
+            .from(BUCKET)
+            .getPublicUrl(filePath);
 
-      let result;
-
-      if (editingId) {
-
-        result = await db
-          .from("projects")
-          .update(payload)
-          .eq("id", editingId)
-          .select();
-
-      } else {
-
-        result = await db
-          .from("projects")
-          .insert(payload)
-          .select();
-      }
-
-      if (result.error) throw result.error;
-
-      // Delete old storage file after successful replacement
-      if (
-        editingId &&
-        file &&
-        previousProject &&
-        previousProject.storage_path
-      ) {
-
-        const { error: cleanupError } = await db.storage
-          .from(BUCKET)
-          .remove([previousProject.storage_path]);
-
-        if (cleanupError) {
-          console.warn("Old file cleanup failed:", cleanupError.message);
-        }
-      }
-
-      showMessage(
-        editingId
-          ? "Project updated successfully!"
-          : "Project uploaded successfully!"
-      );
-
-      resetForm();
-
-      await loadProjects();
-
-    } catch (error) {
-
-      // Remove newly uploaded file if database save failed
-      if (newUploadedPath) {
-
-        await db.storage
-          .from(BUCKET)
-          .remove([newUploadedPath]);
-      }
-
-      showMessage(
-        error.message || "Something went wrong.",
-        "error"
-      );
-
-    } finally {
-
-      isSaving = false;
-
-      saveBtn.disabled = false;
-
-      saveBtn.textContent =
-        editingId ? "Update Project" : "Upload Project";
+        return {
+            url: data.publicUrl,
+            path: filePath,
+            type:
+                file.type === "application/pdf"
+                    ? "pdf"
+                    : "image"
+        };
     }
-  });
 
-  // ========================================
-  // 11. EDIT PROJECT
-  // ========================================
+    // ========================================
+    // 10. UPLOAD / UPDATE PROJECT
+    // ========================================
 
-  function editProject(id) {
+    form.addEventListener("submit", async event => {
 
-    const project = projects.find(
-      p => String(p.id) === String(id)
-    );
+        event.preventDefault();
 
-    if (!project) return;
+        if (isSaving) return;
 
-    editingId = id;
+        isSaving = true;
 
-    titleInput.value = project.title;
-    categoryInput.value = project.category;
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Uploading...";
 
-    descriptionInput.value =
-      project.description || "";
+        showMessage("");
 
-    publishInput.checked =
-      project.is_published;
+        let newUploadedPath = null;
 
-    fileInput.value = "";
-    fileInput.required = false;
+        try {
 
-    formHeading.textContent = "Edit Project";
+            const title = titleInput.value.trim();
 
-    saveBtn.textContent = "Update Project";
+            const category = categoryInput.value;
 
-    cancelBtn.style.display = "inline-block";
+            const description =
+                descriptionInput.value.trim();
 
-    showMessage(
-      "Editing project: " + project.title
-    );
+            const isPublished = publishInput.checked;
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
+            const file = fileInput.files[0];
+
+            if (!title || !category) {
+
+                throw new Error(
+                    "Please enter project title and category."
+                );
+            }
+
+            if (!editingId && !file) {
+
+                throw new Error(
+                    "Please select an image or PDF."
+                );
+            }
+
+            const payload = {
+                title: title,
+                category: category,
+                description: description,
+                is_published: isPublished
+            };
+
+            const previousProject = editingId
+                ? projects.find(
+                    p => String(p.id) === String(editingId)
+                )
+                : null;
+
+            // UPLOAD NEW FILE
+
+            if (file) {
+
+                showMessage("Uploading file to Supabase...");
+
+                const uploaded = await uploadFile(file);
+
+                newUploadedPath = uploaded.path;
+
+                payload.file_url = uploaded.url;
+                payload.storage_path = uploaded.path;
+                payload.media_type = uploaded.type;
+            }
+
+            // SAVE DATABASE
+
+            let result;
+
+            if (editingId) {
+
+                result = await db
+                    .from("projects")
+                    .update(payload)
+                    .eq("id", editingId)
+                    .select();
+
+            } else {
+
+                result = await db
+                    .from("projects")
+                    .insert(payload)
+                    .select();
+            }
+
+            if (result.error) throw result.error;
+
+            // DELETE OLD FILE AFTER SUCCESSFUL UPDATE
+
+            if (
+                editingId &&
+                file &&
+                previousProject &&
+                previousProject.storage_path
+            ) {
+
+                const { error: cleanupError } = await db.storage
+                    .from(BUCKET)
+                    .remove([previousProject.storage_path]);
+
+                if (cleanupError) {
+
+                    console.warn(
+                        "Old file cleanup failed:",
+                        cleanupError.message
+                    );
+                }
+            }
+
+            showMessage(
+                editingId
+                    ? "Project updated successfully!"
+                    : "Project uploaded successfully!"
+            );
+
+            resetForm();
+
+            await loadProjects();
+
+        } catch (error) {
+
+            // CLEAN UP NEW FILE IF DATABASE SAVE FAILED
+
+            if (newUploadedPath) {
+
+                const { error: cleanupError } = await db.storage
+                    .from(BUCKET)
+                    .remove([newUploadedPath]);
+
+                if (cleanupError) {
+                    console.warn("Upload cleanup failed:", cleanupError.message);
+                }
+            }
+
+            showMessage(
+                error.message || "Something went wrong.",
+                "error"
+            );
+
+        } finally {
+
+            isSaving = false;
+
+            saveBtn.disabled = false;
+
+            saveBtn.textContent =
+                editingId
+                    ? "Update Project"
+                    : "Upload Project";
+        }
     });
-  }
 
-  // ========================================
-  // 12. RESET FORM
-  // ========================================
+    // ========================================
+    // 11. EDIT PROJECT
+    // ========================================
 
-  function resetForm() {
+    function editProject(id) {
 
-    editingId = null;
+        const project = projects.find(
+            p => String(p.id) === String(id)
+        );
 
-    form.reset();
+        if (!project) return;
 
-    fileInput.required = false;
-    publishInput.checked = true;
+        editingId = id;
 
-    formHeading.textContent = "Upload New Project";
+        titleInput.value = project.title;
 
-    saveBtn.textContent = "Upload Project";
+        categoryInput.value = project.category;
 
-    cancelBtn.style.display = "none";
-  }
+        descriptionInput.value =
+            project.description || "";
 
-  cancelBtn.addEventListener("click", () => {
+        publishInput.checked =
+            project.is_published;
 
-    resetForm();
+        fileInput.value = "";
+        fileInput.required = false;
 
-    showMessage("Edit cancelled.");
-  });
+        formHeading.textContent = "Edit Project";
 
-  // ========================================
-  // 13. PUBLISH / UNPUBLISH PROJECT
-  // ========================================
+        saveBtn.textContent = "Update Project";
 
-  async function togglePublish(project) {
+        cancelBtn.style.display = "inline-block";
 
-    try {
+        showMessage(
+            "Editing project: " + project.title
+        );
 
-      const { error } = await db
-        .from("projects")
-        .update({
-          is_published: !project.is_published
-        })
-        .eq("id", project.id);
-
-      if (error) throw error;
-
-      showMessage("Project publishing status updated.");
-
-      await loadProjects();
-
-    } catch (error) {
-
-      alert("Update failed: " + error.message);
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     }
-  }
 
-  // ========================================
-  // 14. DELETE PROJECT
-  // ========================================
+    // ========================================
+    // 12. RESET FORM
+    // ========================================
 
-  async function deleteProject(project) {
+    function resetForm() {
 
-    const confirmDelete = confirm(
-      "Are you sure you want to delete " +
-      project.title + "?"
-    );
+        editingId = null;
 
-    if (!confirmDelete) return;
+        form.reset();
 
-    try {
+        fileInput.required = false;
 
-      const { error } = await db
-        .from("projects")
-        .delete()
-        .eq("id", project.id);
+        publishInput.checked = true;
 
-      if (error) throw error;
+        formHeading.textContent = "Upload New Project";
 
-      // Remove file from Storage
-      if (project.storage_path) {
+        saveBtn.textContent = "Upload Project";
 
-        const { error: storageError } = await db.storage
-          .from(BUCKET)
-          .remove([project.storage_path]);
+        cancelBtn.style.display = "none";
+    }
 
-        if (storageError) {
-          console.warn("Storage cleanup failed:", storageError.message);
-          alert("Project deleted, but its storage file could not be removed.");
+    cancelBtn.addEventListener("click", () => {
+
+        if (isSaving) return;
+
+        resetForm();
+
+        showMessage("Edit cancelled.");
+    });
+
+    // ========================================
+    // 13. PUBLISH / UNPUBLISH
+    // ========================================
+
+    async function togglePublish(project) {
+
+        try {
+
+            const { error } = await db
+                .from("projects")
+                .update({
+                    is_published: !project.is_published
+                })
+                .eq("id", project.id);
+
+            if (error) throw error;
+
+            showMessage(
+                "Project publishing status updated."
+            );
+
+            await loadProjects();
+
+        } catch (error) {
+
+            showMessage(
+                "Update failed: " + error.message,
+                "error"
+            );
         }
-      }
-
-      showMessage("Project deleted successfully.");
-
-      await loadProjects();
-
-    } catch (error) {
-
-      alert("Delete failed: " + error.message);
-    }
-  }
-
-  // ========================================
-  // 15. LOGOUT
-  // ========================================
-
-  logoutBtn.addEventListener("click", async () => {
-
-    const confirmLogout = confirm(
-      "Are you sure you want to logout?"
-    );
-
-    if (!confirmLogout) return;
-
-    const { error } = await db.auth.signOut();
-
-    if (error) {
-      alert("Logout failed: " + error.message);
-      return;
     }
 
-    window.location.replace("admin-login.html");
-  });
+    // ========================================
+    // 14. DELETE PROJECT
+    // ========================================
 
-  // ========================================
-  // 16. START DASHBOARD
-  // ========================================
+    async function deleteProject(project) {
 
-  async function startDashboard() {
+        const confirmed = confirm(
+            "Are you sure you want to delete " +
+            project.title + "?"
+        );
 
-    if (!form || !projectsGrid || !saveBtn) {
-      console.error("Dashboard HTML elements are missing.");
-      return;
+        if (!confirmed) return;
+
+        try {
+
+            // DELETE DATABASE RECORD FIRST
+
+            const { error } = await db
+                .from("projects")
+                .delete()
+                .eq("id", project.id);
+
+            if (error) throw error;
+
+            // DELETE STORAGE FILE
+
+            if (project.storage_path) {
+
+                const { error: storageError } = await db.storage
+                    .from(BUCKET)
+                    .remove([project.storage_path]);
+
+                if (storageError) {
+
+                    console.warn(
+                        "Storage cleanup failed:",
+                        storageError.message
+                    );
+                }
+            }
+
+            showMessage("Project deleted successfully.");
+
+            await loadProjects();
+
+        } catch (error) {
+
+            showMessage(
+                "Delete failed: " + error.message,
+                "error"
+            );
+        }
     }
 
-    const allowed = await checkAdmin();
+    // ========================================
+    // 15. LOGOUT
+    // ========================================
 
-    if (!allowed) return;
+    logoutBtn.addEventListener("click", async () => {
 
-    await loadProjects();
+        const confirmed = confirm(
+            "Are you sure you want to logout?"
+        );
 
-    console.log(
-      "Sharafat Abbas Admin Dashboard Loaded Successfully!"
-    );
-  }
+        if (!confirmed) return;
 
-  startDashboard();
+        const { error } = await db.auth.signOut();
+
+        if (error) {
+
+            alert("Logout failed: " + error.message);
+            return;
+        }
+
+        window.location.replace("admin-login.html");
+    });
+
+    // ========================================
+    // 16. START DASHBOARD
+    // ========================================
+
+    async function startDashboard() {
+
+        if (
+            !form ||
+            !projectsGrid ||
+            !saveBtn ||
+            !logoutBtn
+        ) {
+
+            console.error(
+                "Dashboard HTML elements are missing."
+            );
+
+            return;
+        }
+
+        const allowed = await checkAdmin();
+
+        if (!allowed) return;
+
+        await loadProjects();
+
+        console.log(
+            "Sharafat Abbas Admin Dashboard Loaded Successfully!"
+        );
+    }
+
+    startDashboard();
 
 });
