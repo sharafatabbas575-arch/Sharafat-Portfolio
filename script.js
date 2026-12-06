@@ -849,71 +849,83 @@ const viewerCount = $(".viewer-count", galleryRoot);
     filterPortfolio(activeFilter);
   }
 
-  /* 18. LOAD SUPABASE PROJECTS */
 
-  async function loadPortfolio() {
+/* 18. LOAD SUPABASE PROJECTS - FIXED */
 
-    if (!portfolioGrid) {
-      console.error("HTML ID #portfolioGrid missing.");
-      return;
-    }
+async function loadPortfolio() {
 
-    portfolioGrid.innerHTML = `
-      <p class="gallery-empty">
-        Loading portfolio projects...
-      </p>
-    `;
+  if (!portfolioGrid) return;
 
-    try {
+  portfolioGrid.innerHTML =
+    '<p class="gallery-empty">Loading projects...</p>';
 
-      const { data, error } = await db
-        .from(TABLE)
-        .select("*")
-        .eq("is_published", true)
-        .order("created_at", { ascending: false });
+  try {
 
-      if (error) throw error;
+    // Fetch projects from Supabase
+    const { data, error } = await db
+      .from(TABLE)
+      .select("*")
+      .order("created_at", { ascending: false });
 
-      allProjects = (data || []).filter(project => {
+    if (error) throw error;
 
-        return (
-          project.file_url &&
-          project.media_type === "image"
-        );
+    console.log("SUPABASE RAW DATA:", data);
+
+    allProjects = (data || [])
+      .filter(project => {
+
+        // Ignore explicitly unpublished projects
+        if (project.is_published === false) return false;
+
+        // Check image URL
+        return !!project.file_url;
+
+      })
+      .map(project => {
+
+        let imageUrl = String(project.file_url).trim();
+
+        // Convert storage path into public URL
+        if (
+          imageUrl &&
+          !imageUrl.startsWith("http://") &&
+          !imageUrl.startsWith("https://")
+        ) {
+          imageUrl = db.storage
+            .from(BUCKET)
+            .getPublicUrl(imageUrl).data.publicUrl;
+        }
+
+        return {
+          ...project,
+          file_url: imageUrl,
+          media_type: "image"
+        };
 
       });
 
-      renderPortfolio();
+    console.log("TOTAL PROJECTS:", allProjects.length);
 
-      console.log(
-        "Supabase projects loaded:",
-        allProjects.length
-      );
+    console.log("PROJECT CATEGORIES:",
+      allProjects.map(p => p.category)
+    );
 
-      console.log(
-        "Portfolio categories:",
-        Object.keys(categories).map(category => ({
-          category,
-          images: allProjects.filter(
-            project =>
-              normalizeCategory(project.category) === category
-          ).length
-        }))
-      );
+    renderPortfolio();
 
-    } catch (error) {
+  } catch (error) {
 
-      console.error("SUPABASE ERROR:", error);
+    console.error("PORTFOLIO ERROR:", error);
 
-      portfolioGrid.innerHTML = `
-        <p class="gallery-empty">
-          Portfolio could not load.
-          Please check Supabase connection,
-          table permissions and database columns.
-        </p>
-      `;
-    }
+    portfolioGrid.innerHTML = `
+      <p class="gallery-empty">
+        Unable to load portfolio.
+        Check Supabase connection and database.
+      </p>
+    `;
+
   }
+}
+
 
   /* 19. WHATSAPP CONTACT FORM */
 
