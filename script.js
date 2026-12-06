@@ -1,7 +1,7 @@
 
 /* =====================================================
-   SHARAFAT ABBAS | PORTFOLIO WEBSITE
-   HTML CONNECTED + SUPABASE DYNAMIC GALLERIES
+   SHARAFAT ABBAS | COMPLETE PORTFOLIO JAVASCRIPT
+   SUPABASE + DYNAMIC CATEGORY GALLERIES
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* 1. SUPABASE */
+  /* 1. SUPABASE CONFIGURATION */
 
   const SUPABASE_URL =
     "https://qdhowqjuebbftgdbzjdj.supabase.co";
@@ -17,14 +17,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const SUPABASE_KEY =
     "sb_publishable_6Gqd_7yUkkhmU7VqG9bqcQ_FbJNPpAs";
 
+  if (!window.supabase) {
+    console.error("Supabase library not loaded.");
+    return;
+  }
+
   const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
   );
 
-  let allProjects = [];
-  let activeImages = [];
-  let activeIndex = 0;
+  const TABLE = "projects";
+  const BUCKET = "portfolio-assets";
+
+  /* 2. CATEGORY CONFIGURATION */
 
   const categories = {
     logo: "Logo Design",
@@ -34,7 +40,20 @@ document.addEventListener("DOMContentLoaded", () => {
     tile: "Ceramic Tile Design"
   };
 
-  /* 2. NORMALIZE DATABASE CATEGORIES */
+  let allProjects = [];
+  let activeImages = [];
+  let activeIndex = 0;
+
+  /* 3. HTML ELEMENTS */
+
+  const portfolioGrid = $("#portfolioGrid");
+  const filterButtons = $$(".filter-btn");
+
+  const menuToggle = $("#menuToggle");
+  const navMenu = $("#navMenu");
+  const navbar = $(".navbar");
+
+  /* 4. CATEGORY NORMALIZATION */
 
   function normalizeCategory(value) {
 
@@ -59,7 +78,6 @@ document.addEventListener("DOMContentLoaded", () => {
       "thumbnails": "thumbnail",
       "youtube thumbnail": "thumbnail",
       "youtube thumbnails": "thumbnail",
-      "thumbnail design": "thumbnail",
 
       "photo": "photo",
       "photo editing": "photo",
@@ -75,17 +93,18 @@ document.addEventListener("DOMContentLoaded", () => {
     return aliases[v] || v;
   }
 
-  /* 3. MOBILE NAVIGATION */
-
-  const menuToggle = $("#menuToggle");
-  const navMenu = $("#navMenu");
+  /* 5. MOBILE NAVIGATION */
 
   function closeMenu() {
-    if (!menuToggle || !navMenu) return;
+
+    if (!navMenu || !menuToggle) return;
 
     navMenu.classList.remove("open", "active");
     menuToggle.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
+
+    menuToggle.setAttribute(
+      "aria-expanded", "false"
+    );
   }
 
   if (menuToggle && navMenu) {
@@ -96,9 +115,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       navMenu.classList.toggle("open", open);
       navMenu.classList.toggle("active", open);
+
       menuToggle.classList.toggle("active", open);
 
-      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute(
+        "aria-expanded", String(open)
+      );
+
     });
 
     $$("a", navMenu).forEach(link => {
@@ -106,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* 4. CURRENT YEAR */
+  /* 6. CURRENT YEAR */
 
   const year = $("#currentYear");
 
@@ -114,67 +137,79 @@ document.addEventListener("DOMContentLoaded", () => {
     year.textContent = new Date().getFullYear();
   }
 
-  /* 5. NAVBAR SCROLL */
-
-  const navbar = $(".navbar");
+  /* 7. NAVBAR SCROLL */
 
   function updateNavbar() {
+
     if (navbar) {
-      navbar.classList.toggle("scrolled", window.scrollY > 30);
+      navbar.classList.toggle(
+        "scrolled",
+        window.scrollY > 30
+      );
     }
   }
 
-  window.addEventListener("scroll", updateNavbar, {
-    passive: true
-  });
+  window.addEventListener(
+    "scroll",
+    updateNavbar,
+    { passive: true }
+  );
 
   updateNavbar();
 
-  /* 6. SCROLL REVEAL */
+  /* 8. SCROLL REVEAL */
 
   const revealElements = $$(".reveal");
 
   if ("IntersectionObserver" in window) {
 
-    document.documentElement.classList.add("reveal-enabled");
+    document.documentElement.classList.add(
+      "reveal-enabled"
+    );
 
-    const revealObserver = new IntersectionObserver(entries => {
+    const observer = new IntersectionObserver(
+      entries => {
 
-      entries.forEach(entry => {
+        entries.forEach(entry => {
 
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-          revealObserver.unobserve(entry.target);
-        }
+          if (entry.isIntersecting) {
 
-      });
+            entry.target.classList.add("show");
 
-    }, {
-      threshold: 0.05,
-      rootMargin: "0px 0px 50px 0px"
-    });
+            observer.unobserve(entry.target);
+          }
 
-    revealElements.forEach(element => {
-      revealObserver.observe(element);
+        });
+
+      },
+      {
+        threshold: 0.05,
+        rootMargin: "0px 0px 50px 0px"
+      }
+    );
+
+    revealElements.forEach(el => {
+      observer.observe(el);
     });
 
   } else {
 
-    revealElements.forEach(element => {
-      element.classList.add("show");
+    revealElements.forEach(el => {
+      el.classList.add("show");
     });
   }
 
-  /* 7. ACTIVE NAVBAR LINKS */
+  /* 9. ACTIVE NAVIGATION LINKS */
 
-  const navLinks = $$(".nav-menu a, #navMenu a");
+  const navLinks = $$(".nav-menu a");
   const sections = $$("section[id]");
 
   function setActiveLink(id) {
 
     navLinks.forEach(link => {
 
-      const active = link.getAttribute("href") === "#" + id;
+      const active =
+        link.getAttribute("href") === "#" + id;
 
       link.classList.toggle("active", active);
 
@@ -186,80 +221,84 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  navLinks.forEach(link => {
-
-    link.addEventListener("click", () => {
-
-      const href = link.getAttribute("href") || "";
-
-      if (href.startsWith("#") && href.length > 1) {
-        setActiveLink(href.substring(1));
-      }
-    });
-  });
-
   if ("IntersectionObserver" in window) {
 
-    const sectionObserver = new IntersectionObserver(entries => {
+    const sectionObserver = new IntersectionObserver(
+      entries => {
 
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) =>
-          b.intersectionRatio - a.intersectionRatio
-        );
+        const visible = entries
+          .filter(e => e.isIntersecting)
+          .sort(
+            (a, b) =>
+              b.intersectionRatio - a.intersectionRatio
+          );
 
-      if (visible.length) {
-        setActiveLink(visible[0].target.id);
+        if (visible.length) {
+          setActiveLink(visible[0].target.id);
+        }
+
+      },
+      {
+        rootMargin: "-25% 0px -60% 0px",
+        threshold: [0, 0.2, 0.5, 1]
       }
-
-    }, {
-      rootMargin: "-25% 0px -60% 0px",
-      threshold: [0, 0.2, 0.5, 1]
-    });
+    );
 
     sections.forEach(section => {
       sectionObserver.observe(section);
     });
   }
 
-  /* 8. PORTFOLIO HTML ELEMENTS */
+  /* 10. PORTFOLIO FILTERS */
 
-  const portfolioGrid = $("#portfolioGrid");
+  function filterPortfolio(filter) {
 
-  const filterButtons = $$(".filter-btn");
+    if (!portfolioGrid) return;
 
-  const portfolioCards = $$(".portfolio-item", portfolioGrid);
+    filterButtons.forEach(button => {
 
-  /* 9. FILTER BUTTONS */
+      button.classList.toggle(
+        "active",
+        button.dataset.filter === filter
+      );
+
+    });
+
+    $$(".portfolio-item", portfolioGrid).forEach(card => {
+
+      const category = normalizeCategory(
+        card.dataset.category
+      );
+
+      const match =
+        filter === "all" || category === filter;
+
+      card.hidden = !match;
+      card.classList.toggle("hide", !match);
+
+    });
+  }
 
   filterButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
-      filterButtons.forEach(btn => {
-        btn.classList.toggle("active", btn === button);
-      });
-
-      const filter = button.dataset.filter || "all";
-
-      $$(".portfolio-item", portfolioGrid).forEach(card => {
-
-        const match =
-          filter === "all" ||
-          normalizeCategory(card.dataset.category) === filter;
-
-        card.hidden = !match;
-        card.classList.toggle("hide", !match);
-      });
+      filterPortfolio(
+        button.dataset.filter || "all"
+      );
 
     });
+
   });
 
-  /* 10. CREATE GALLERY */
+  /* 11. CREATE GALLERY HTML */
 
   const galleryRoot = document.createElement("div");
 
   galleryRoot.id = "portfolioGallery";
+  galleryRoot.className = "portfolio-gallery";
+
+  galleryRoot.setAttribute("aria-hidden", "true");
 
   galleryRoot.innerHTML = `
     <div class="gallery-panel"
@@ -272,7 +311,9 @@ document.addEventListener("DOMContentLoaded", () => {
         <div>
           <p class="gallery-kicker">SELECTED WORK</p>
 
-          <h2 id="galleryHeading">Portfolio Gallery</h2>
+          <h2 id="galleryHeading">
+            Portfolio Gallery
+          </h2>
 
           <p class="gallery-subtitle">
             Explore creative projects
@@ -290,18 +331,23 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="gallery-grid"></div>
 
       <p class="gallery-empty" hidden>
-        No images available in this category yet.
+        No published images available in this category yet.
       </p>
 
     </div>
 
-    <div class="gallery-viewer" aria-hidden="true">
+    <div class="gallery-viewer"
+      aria-hidden="true">
 
-      <button class="viewer-close" type="button">
+      <button class="viewer-close"
+        type="button"
+        aria-label="Close image">
         &times;
       </button>
 
-      <button class="viewer-prev" type="button">
+      <button class="viewer-prev"
+        type="button"
+        aria-label="Previous image">
         &#10094;
       </button>
 
@@ -313,7 +359,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       </figure>
 
-      <button class="viewer-next" type="button">
+      <button class="viewer-next"
+        type="button"
+        aria-label="Next image">
         &#10095;
       </button>
 
@@ -333,68 +381,43 @@ document.addEventListener("DOMContentLoaded", () => {
   const viewerCaption = $(".viewer-caption", galleryRoot);
   const viewerCount = $(".viewer-count", galleryRoot);
 
-  /* 11. OPEN CATEGORY GALLERY */
+  /* 12. OPEN GALLERY */
 
   function openGallery(category) {
 
     const normalized = normalizeCategory(category);
 
-    const categoryProjects = allProjects.filter(project => {
+    activeImages = allProjects
 
-      return (
-        normalizeCategory(project.category) === normalized &&
-        project.media_type === "image" &&
-        project.file_url
-      );
-    });
+      .filter(project => {
 
-    const publishedProjects = categoryProjects.filter(
-      project => project.is_published === true
-    );
+        return (
+          normalizeCategory(project.category) === normalized &&
+          project.media_type === "image" &&
+          project.file_url
+        );
+
+      })
+
+      .map(project => ({
+
+        src: project.file_url,
+        alt: project.title || "Portfolio image",
+        caption: project.title || categories[normalized]
+
+      }));
 
     galleryHeading.textContent =
       categories[normalized] || "Portfolio Gallery";
 
-    activeImages = publishedProjects.map(project => ({
-      src: project.file_url,
-      alt: project.title || "Portfolio image",
-      caption: project.title || "Portfolio Project"
-    }));
-
-    /*
-      If no Supabase project exists in this category,
-      use the static HTML cover image as a fallback.
-    */
-
-    if (activeImages.length === 0) {
-
-      const card = portfolioCards.find(item =>
-        normalizeCategory(item.dataset.category) === normalized
-      );
-
-      const staticImage = card ? $("img", card) : null;
-
-      if (staticImage && staticImage.src) {
-
-        activeImages.push({
-          src: staticImage.src,
-          alt: staticImage.alt || "Portfolio image",
-          caption:
-            $(".portfolio-info h3", card)?.textContent ||
-            "Portfolio Project"
-        });
-      }
-    }
-
-    activeIndex = 0;
     galleryGrid.replaceChildren();
 
     activeImages.forEach((image, index) => {
 
       const tile = document.createElement("button");
 
-      tile.className = "gallery-tile";
       tile.type = "button";
+      tile.className = "gallery-tile";
 
       const img = document.createElement("img");
 
@@ -413,6 +436,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       galleryGrid.appendChild(tile);
+
     });
 
     galleryEmpty.hidden = activeImages.length > 0;
@@ -422,10 +446,11 @@ document.addEventListener("DOMContentLoaded", () => {
     galleryRoot.setAttribute("aria-hidden", "false");
 
     document.body.classList.add("gallery-open");
+
     document.body.style.overflow = "hidden";
   }
 
-  /* 12. CLOSE GALLERY */
+  /* 13. CLOSE GALLERY */
 
   function closeGallery() {
 
@@ -436,6 +461,7 @@ document.addEventListener("DOMContentLoaded", () => {
     hideViewer();
 
     document.body.classList.remove("gallery-open");
+
     document.body.style.overflow = "";
   }
 
@@ -444,7 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
     closeGallery
   );
 
-  /* 13. FULLSCREEN IMAGE VIEWER */
+  /* 14. IMAGE VIEWER */
 
   function showViewer(index) {
 
@@ -499,7 +525,7 @@ document.addEventListener("DOMContentLoaded", () => {
     () => moveViewer(1)
   );
 
-  /* 14. KEYBOARD CONTROLS */
+  /* 15. KEYBOARD CONTROLS */
 
   document.addEventListener("keydown", event => {
 
@@ -523,7 +549,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  /* 15. MOBILE IMAGE SWIPE */
+  /* 16. MOBILE SWIPE */
 
   let touchStartX = 0;
 
@@ -544,15 +570,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }, { passive: true });
 
-  /* 16. UPDATE EXISTING HTML CATEGORY CARDS */
+  /* 17. CREATE ONE CARD PER CATEGORY */
 
-  function renderCategoryCards() {
+  function renderPortfolio() {
 
-    if (!portfolioGrid) return;
+    if (!portfolioGrid) {
+      console.error(
+        "Portfolio grid #portfolioGrid not found."
+      );
+      return;
+    }
 
-    portfolioCards.forEach(card => {
+    portfolioGrid.replaceChildren();
 
-      const category = normalizeCategory(card.dataset.category);
+    Object.keys(categories).forEach(category => {
 
       const projects = allProjects.filter(project => {
 
@@ -564,138 +595,152 @@ document.addEventListener("DOMContentLoaded", () => {
 
       });
 
-      const published = projects.filter(
-        project => project.is_published === true
-      );
+      const firstProject = projects[0];
 
-      /*
-        IMPORTANT:
-        Update the existing HTML card.
-        Never create one card for every uploaded image.
-      */
+      const card = document.createElement("article");
 
-      const placeholder = $(".portfolio-placeholder", card);
-
-      if (!placeholder) return;
-
-      const firstProject = published[0];
-
-      if (firstProject) {
-
-        let cover = $("img", placeholder);
-
-        if (!cover) {
-
-          cover = document.createElement("img");
-
-          placeholder.replaceChildren(cover);
-        }
-
-        cover.src = firstProject.file_url;
-        cover.alt = firstProject.title || categories[category];
-        cover.loading = "lazy";
-
-      } else {
-
-        // Keep the original HTML placeholder if no DB image exists.
-        const existingImage = $("img", placeholder);
-
-        if (existingImage) {
-          // Preserve the existing static cover.
-        }
-      }
-
-      /*
-        Add project count without creating duplicate elements.
-      */
-
-      let count = $(".portfolio-count", card);
-
-      if (!count) {
-
-        count = document.createElement("span");
-
-        count.className = "portfolio-count";
-
-        const info = $(".portfolio-info", card);
-
-        if (info) {
-          info.appendChild(count);
-        }
-      }
-
-      if (count) {
-        count.textContent =
-          published.length > 0
-            ? `${published.length} Projects`
-            : "";
-      }
+      card.className = "portfolio-item";
+      card.dataset.category = category;
 
       card.setAttribute("role", "button");
       card.setAttribute("tabindex", "0");
-      card.setAttribute("aria-label",
-        `Open ${categories[category] || category} gallery`
+
+      card.setAttribute(
+        "aria-label",
+        `Open ${categories[category]} gallery`
       );
 
-    });
-  }
+      const placeholder = document.createElement("div");
 
-  /* 17. CONNECT HTML CARDS TO THEIR GALLERIES */
+      placeholder.className = "portfolio-placeholder";
 
-  portfolioCards.forEach(card => {
+      if (firstProject) {
 
-    function handleOpen(event) {
+        const img = document.createElement("img");
 
-      if (event.type === "keydown") {
+        img.src = firstProject.file_url;
+        img.alt = firstProject.title || categories[category];
+        img.loading = "lazy";
 
-        if (event.key !== "Enter" && event.key !== " ") return;
+        placeholder.appendChild(img);
 
-        event.preventDefault();
+      } else {
+
+        const initial = document.createElement("span");
+
+        initial.textContent = category.charAt(0).toUpperCase();
+
+        placeholder.appendChild(initial);
       }
 
-      if (event.target.closest("a, button")) return;
+      const info = document.createElement("div");
 
-      openGallery(card.dataset.category);
-    }
+      info.className = "portfolio-info";
 
-    card.addEventListener("click", handleOpen);
+      const heading = document.createElement("h3");
 
-    card.addEventListener("keydown", handleOpen);
+      heading.textContent = categories[category];
 
-  });
+      const subtitle = document.createElement("span");
 
-  /* 18. LOAD PROJECTS FROM SUPABASE */
+      subtitle.textContent =
+        `${projects.length} Projects`;
+
+      info.append(heading, subtitle);
+
+      card.append(placeholder, info);
+
+      function openCard(event) {
+
+        if (event.type === "keydown") {
+
+          if (
+            event.key !== "Enter" &&
+            event.key !== " "
+          ) return;
+
+          event.preventDefault();
+        }
+
+        openGallery(category);
+      }
+
+      card.addEventListener("click", openCard);
+      card.addEventListener("keydown", openCard);
+
+      portfolioGrid.appendChild(card);
+
+    });
+
+    const activeFilter =
+      $(".filter-btn.active")?.dataset.filter || "all";
+
+    filterPortfolio(activeFilter);
+  }
+
+  /* 18. LOAD SUPABASE PROJECTS */
 
   async function loadPortfolio() {
 
     if (!portfolioGrid) {
-      console.error("HTML portfolioGrid not found.");
+      console.error("HTML ID #portfolioGrid missing.");
       return;
     }
+
+    portfolioGrid.innerHTML = `
+      <p class="gallery-empty">
+        Loading portfolio projects...
+      </p>
+    `;
 
     try {
 
       const { data, error } = await db
-        .from("projects")
+        .from(TABLE)
         .select("*")
         .eq("is_published", true)
         .order("created_at", { ascending: false });
 
       if (error) throw error;
 
-      allProjects = data || [];
+      allProjects = (data || []).filter(project => {
 
-      renderCategoryCards();
+        return (
+          project.file_url &&
+          project.media_type === "image"
+        );
+
+      });
+
+      renderPortfolio();
 
       console.log(
-        "Portfolio projects loaded:",
+        "Supabase projects loaded:",
         allProjects.length
+      );
+
+      console.log(
+        "Portfolio categories:",
+        Object.keys(categories).map(category => ({
+          category,
+          images: allProjects.filter(
+            project =>
+              normalizeCategory(project.category) === category
+          ).length
+        }))
       );
 
     } catch (error) {
 
-      console.error("Supabase Portfolio Error:", error);
+      console.error("SUPABASE ERROR:", error);
 
+      portfolioGrid.innerHTML = `
+        <p class="gallery-empty">
+          Portfolio could not load.
+          Please check Supabase connection,
+          table permissions and database columns.
+        </p>
+      `;
     }
   }
 
@@ -739,7 +784,7 @@ Deadline: ${deadline}
     });
   }
 
-  /* 20. HERO TILT EFFECT */
+  /* 20. HERO TILT */
 
   const heroVisual = $(".hero-visual");
 
@@ -753,8 +798,11 @@ Deadline: ${deadline}
 
       const rect = heroVisual.getBoundingClientRect();
 
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      const x =
+        (event.clientX - rect.left) / rect.width - 0.5;
+
+      const y =
+        (event.clientY - rect.top) / rect.height - 0.5;
 
       heroVisual.style.transform =
         `perspective(800px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
@@ -766,7 +814,7 @@ Deadline: ${deadline}
     });
   }
 
-  /* 21. REALTIME SUPABASE UPDATES */
+  /* 21. REALTIME UPDATES */
 
   let refreshTimer;
 
@@ -777,7 +825,7 @@ Deadline: ${deadline}
       {
         event: "*",
         schema: "public",
-        table: "projects"
+        table: TABLE
       },
       () => {
 
@@ -785,19 +833,19 @@ Deadline: ${deadline}
 
         refreshTimer = setTimeout(() => {
           loadPortfolio();
-        }, 400);
+        }, 500);
 
       }
     )
 
     .subscribe();
 
-  /* 22. START */
+  /* 22. INITIALIZE */
 
   loadPortfolio();
 
   console.log(
-    "Sharafat Abbas Portfolio Connected Successfully!"
+    "SHARAFAT ABBAS PORTFOLIO INITIALIZED"
   );
 
 });
