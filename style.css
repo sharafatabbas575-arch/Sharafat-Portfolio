@@ -54,10 +54,10 @@ img{display:block;max-width:100%}
 .btn-outline:hover{background:var(--gold);color:white;transform:translateY(-5px)}
 .btn:before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:#ffffff35;transform:skewX(-25deg);transition:.6s}
 .btn:hover:before{left:140%}
-.hero-mini{display:flex;gap:30px;border-top:1px solid var(--border);padding-top:23px;margin-top:40px}
+.hero-mini{display:flex;gap:40px;border-top:2px solid var(--border);padding-top:23px;margin-top:40px}
 .hero-mini div{display:flex;flex-direction:column}
-.hero-mini strong{font-size:12px;font-weight:900}
-.hero-mini span{font-size:10px;color:var(--text)}
+.hero-mini strong{font-size:20px;font-weight:1200}
+.hero-mini span{font-size:15px;color:var(--text)}
 .hero-visual{position:relative;min-height:460px;display:flex;justify-content:center;align-items:center}
 .portrait-frame{width:min(100%,370px);height:440px;padding:11px;border-radius:190px 190px 30px 30px;background:linear-gradient(135deg,#f4dcaa,#b98a39,#fff0c8);box-shadow:0 25px 60px #74532430;animation:float 5s ease-in-out infinite}
 .portrait-frame:before{content:"";position:absolute;inset:0;border:1px solid #c69a4380;border-radius:200px 200px 40px 40px;pointer-events:none}
