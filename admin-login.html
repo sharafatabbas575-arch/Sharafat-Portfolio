@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Sharafat Abbas</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #151515;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 30px;
+      background: #242424;
+      border: 1px solid #c69a43;
+      border-radius: 18px;
+      color: white;
+      box-shadow: 0 15px 50px #0008;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d6ad65;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid #555;
+      background: #171717;
+      color: white;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #d6ad65;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 25px;
+      background: #c69a43;
+      color: #151515;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #message {
+      margin-top: 18px;
+      text-align: center;
+      color: #ff8888;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+    <h1>Admin Login</h1>
+    <p class="subtitle">Sharafat Abbas Portfolio</p>
+
+    <form id="loginForm">
+
+      <label for="email">Admin Email</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter your password"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Login to Dashboard
+      </button>
+
+      <p id="message" role="alert"></p>
+
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL =
+      "https://qdhowqjuebbftgdbzjdj.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_6Gqd_7yUkkhmU7VqG9bqcQ_FbJNPpAs";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("loginButton");
+
+    // Check existing login
+    async function checkLogin() {
+      const { data } = await db.auth.getSession();
+
+      if (data.session) {
+        const { data: isAdmin, error } =
+          await db.rpc("is_portfolio_admin");
+
+        if (!error && isAdmin) {
+          window.location.href = "dashboard.html";
+        } else {
+          await db.auth.signOut();
+        }
+      }
+    }
+
+    checkLogin();
+
+    // Login
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      button.disabled = true;
+      button.textContent = "Please wait...";
+      message.textContent = "";
+
+      const email =
+        document.getElementById("email").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      const { data, error } =
+        await db.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) {
+        message.textContent = error.message;
+        button.disabled = false;
+        button.textContent = "Login to Dashboard";
+        return;
+      }
+
+      const { data: isAdmin, error: adminError } =
+        await db.rpc("is_portfolio_admin");
+
+      if (adminError || !isAdmin) {
+        await db.auth.signOut();
+
+        message.textContent =
+          "Access denied. This account is not an approved admin.";
+
+        button.disabled = false;
+        button.textContent = "Login to Dashboard";
+        return;
+      }
+
+      window.location.href = "dashboard.html";
+    });
+  </script>
+
+</body>
+</html>
