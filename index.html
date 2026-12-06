@@ -1,70 +1,679 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharafat Abbas | Professional Graphic Designer</title>
+<meta name="description" content="Sharafat Abbas - Professional Graphic Designer, Logo Designer and Freelancer.">
+<meta name="keywords" content="Sharafat Abbas, Graphic Designer, Logo Designer, Freelancer, Branding, Photoshop, Ceramic Tile Design">
+<meta name="author" content="Sharafat Abbas">
+<meta name="theme-color" content="#F5EBD9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+CSS
 
-<meta name="theme-color" content="#fbf8f0">
+/* SHARAFAT ABBAS | PREMIUM PORTFOLIO CSS */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+:root{--bg:#fbf8f0;--white:#fffefa;--cream:#f4ead7;--gold:#c69a43;--gold2:#e6c77f;--dark:#29251f;--text:#71685b;--border:rgba(180,140,65,.22);--shadow:0 15px 45px rgba(65,48,22,.09);--transition:.35s ease}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+html{scroll-padding-top:90px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+.container{width:min(1160px,90%);margin:auto}
+.section{padding:100px 0;position:relative}
+.gold{font-family:'Playfair Display',serif;color:var(--gold);font-style:italic}
+.section-tag{font-size:10px;letter-spacing:2.5px;font-weight:900;color:var(--gold);margin-bottom:15px}
+.section-heading{text-align:center;max-width:700px;margin:0 auto 50px}
+.section-heading h2,.about-content h2,.contact-copy h2{font-size:clamp(34px,5vw,52px);line-height:1.2;font-weight:900;letter-spacing:-1.5px;margin-bottom:18px}
+.section-heading>p:last-child{font-size:14px;color:var(--text)}
+/* NAVBAR */
+.navbar{position:sticky;top:0;z-index:1000;background:rgba(255,254,250,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);transition:var(--transition)}
+.navbar.scrolled{box-shadow:0 8px 30px rgba(40,30,15,.1)}
+.nav-inner{width:min(1250px,92%);min-height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-logo{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e7c77e,#ae8135);color:white;font:700 21px 'Playfair Display',serif;box-shadow:0 6px 18px #c69a4340;transition:var(--transition)}
+.brand:hover .brand-logo{transform:rotate(-9deg) scale(1.08)}
+.brand strong{display:block;font-size:15px;letter-spacing:1.5px;font-weight:900}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:800}
+.nav-menu{display:flex;align-items:center;gap:5px}
+.nav-menu a{padding:11px 13px;border-radius:25px;font-size:12px;font-weight:700;color:var(--text);transition:var(--transition);position:relative}
+.nav-menu a:not(.nav-btn):hover,.nav-menu a.active{background:#f5ebd8;color:#98702c}
+.nav-menu a:not(.nav-btn):after{content:"";position:absolute;bottom:5px;left:50%;width:0;height:2px;background:var(--gold);transform:translateX(-50%);transition:var(--transition)}
+.nav-menu a:not(.nav-btn):hover:after,.nav-menu a.active:after{width:50%}
+.nav-menu .nav-btn{background:var(--dark);color:white;padding:12px 21px;margin-left:5px}
+.nav-menu .nav-btn:hover{background:var(--gold);transform:translateY(-3px);box-shadow:0 8px 20px #c69a4350}
+.menu-toggle{display:none;border:1px solid var(--border);background:white;color:var(--gold);width:44px;height:44px;border-radius:12px;font-size:23px}
+/* HERO */
+.hero{min-height:650px;padding:90px 0;background:linear-gradient(120deg,#fbf8f0,#f3e9d6,#fffaf0);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;width:500px;height:500px;right:-150px;top:-170px;border:1px solid #c69a4340;border-radius:50%;box-shadow:0 0 0 35px #c69a4309,0 0 0 75px #c69a4307;animation:rotate 35s linear infinite}
+.hero:after{content:"SA";position:absolute;right:5%;bottom:-130px;font:700 360px 'Playfair Display',serif;color:#c69a4309}
+.hero-glow{position:absolute;width:350px;height:350px;left:-180px;bottom:-130px;background:#e8c77d40;filter:blur(90px);border-radius:50%}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--border);border-radius:30px;background:#ffffffb8;color:#97702e;font-size:9px;letter-spacing:1.5px;font-weight:900;margin-bottom:25px}
+.green-dot{width:8px;height:8px;display:inline-block;background:#73a47b;border-radius:50%;box-shadow:0 0 0 5px #73a47b20;animation:pulse 2s infinite}
+.hero-intro{font-size:11px;letter-spacing:2.5px;font-weight:900;color:#938777;margin-bottom:15px}
+.hero h1{font-size:clamp(43px,6vw,75px);line-height:1.12;letter-spacing:-3px;font-weight:900;margin-bottom:23px}
+.hero h1 .gold{background:linear-gradient(100deg,#98702b,#e1bc6c,#a77b31);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero-text{font-size:14px;color:var(--text);line-height:2;max-width:530px;margin-bottom:30px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 23px;border-radius:11px;font-size:12px;font-weight:800;border:1px solid transparent;transition:var(--transition);position:relative;overflow:hidden}
+.btn-dark{background:linear-gradient(135deg,#29251f,#484034);color:white;box-shadow:0 8px 22px #29251f25}
+.btn-dark:hover{background:linear-gradient(135deg,#c69a43,#97702d);transform:translateY(-5px);box-shadow:0 12px 25px #c69a4350}
+.btn-outline{background:#ffffff9c;border-color:#c69a4370;color:var(--dark)}
+.btn-outline:hover{background:var(--gold);color:white;transform:translateY(-5px)}
+.btn:before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:#ffffff35;transform:skewX(-25deg);transition:.6s}
+.btn:hover:before{left:140%}
+.hero-mini{display:flex;gap:30px;border-top:1px solid var(--border);padding-top:23px;margin-top:40px}
+.hero-mini div{display:flex;flex-direction:column}
+.hero-mini strong{font-size:12px;font-weight:900}
+.hero-mini span{font-size:10px;color:var(--text)}
+.hero-visual{position:relative;min-height:460px;display:flex;justify-content:center;align-items:center}
+.portrait-frame{width:min(100%,370px);height:440px;padding:11px;border-radius:190px 190px 30px 30px;background:linear-gradient(135deg,#f4dcaa,#b98a39,#fff0c8);box-shadow:0 25px 60px #74532430;animation:float 5s ease-in-out infinite}
+.portrait-frame:before{content:"";position:absolute;inset:0;border:1px solid #c69a4380;border-radius:200px 200px 40px 40px;pointer-events:none}
+.portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:180px 180px 23px 23px;transition:.6s}
+.portrait-frame:hover img{transform:scale(1.04)}
+.floating-card{position:absolute;bottom:40px;left:-25px;padding:15px 20px;background:#ffffffed;border-radius:15px;box-shadow:var(--shadow);font-size:12px;font-weight:900;animation:float 4s ease-in-out infinite;z-index:3}
+.floating-card .green-dot{margin-right:8px}
+.floating-card small{display:block;padding-left:20px;font-size:10px;color:var(--text);font-weight:500}
+.round-text{position:absolute;right:-20px;top:45px;width:105px;height:105px;border-radius:50%;border:1px solid #c69a4380;background:#fff9;display:grid;place-items:center;text-align:center;padding:15px;font-size:8px;letter-spacing:1px;font-weight:900;color:var(--gold);animation:rotate 25s linear infinite}
+/* ABOUT */
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:75px}
+.about-photo{position:relative;max-width:410px;padding:13px;background:#f0e4cb;border-radius:23px;box-shadow:var(--shadow);transition:var(--transition)}
+.about-photo:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 25px 55px #74532425}
+.about-photo img{width:100%;height:440px;object-fit:cover;object-position:top;border-radius:16px;transition:.6s}
+.about-photo:hover img{transform:scale(.97)}
+.photo-caption{position:absolute;bottom:27px;left:27px;right:27px;padding:15px;background:#fffefaeb;backdrop-filter:blur(12px);border-radius:12px;font-size:12px;font-weight:900;letter-spacing:1px}
+.photo-caption span{display:block;font-size:9px;color:var(--gold);letter-spacing:2px}
+.about-content>p:not(.section-tag){font-size:13px;color:var(--text);line-height:2;margin-bottom:13px}
+.about-content strong{color:var(--gold)}
+.signature{font:italic 30px 'Playfair Display',serif;color:var(--gold);margin:20px 0;transform:rotate(-4deg);display:inline-block}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{display:inline-flex;padding:7px 12px;border-radius:30px;background:#f4ecdc;border:1px solid var(--border);color:#80602c;font-size:9px;font-weight:800;letter-spacing:.5px;transition:var(--transition)}
+.tags span:hover{background:var(--gold);color:white;transform:translateY(-3px)}
+/* SKILLS */
+.skills-section{background:linear-gradient(140deg,#f3ead9,#fbf8f0)}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill-card{position:relative;padding:27px 24px;min-height:195px;border:1px solid var(--border);border-radius:18px;background:#ffffffcf;box-shadow:0 7px 22px #57401e0b;overflow:hidden;transition:var(--transition)}
+.skill-card:before{content:"";position:absolute;width:130px;height:130px;right:-70px;top:-70px;border-radius:50%;background:#e7c77e25;transition:.6s}
+.skill-card:hover{transform:translateY(-9px);background:white;border-color:#c69a4380;box-shadow:var(--shadow)}
+.skill-card:hover:before{transform:scale(2.5)}
+.skill-card>span{width:46px;height:46px;display:grid;place-items:center;background:linear-gradient(135deg,#f3e4bf,#e7ce94);border-radius:13px;color:#98702e;font-size:21px;margin-bottom:17px;position:relative;transition:var(--transition)}
+.skill-card:hover>span{background:var(--gold);color:white;transform:rotate(-10deg) scale(1.1)}
+.skill-card h3{font-size:16px;font-weight:900;margin-bottom:7px;position:relative}
+.skill-card p{font-size:11px;color:var(--text);line-height:1.9;position:relative}
+.tools{padding:23px;margin-top:30px;border:1px solid var(--border);border-radius:17px;background:#ffffffa8}
+.tools>strong{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-bottom:14px}
+/* SERVICES */
+.services-section{background:var(--white)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.service-card{position:relative;min-height:270px;padding:25px 21px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#fffefa,#f7efdf);overflow:hidden;box-shadow:0 7px 22px #57401e0b;transition:var(--transition)}
+.service-card:before{content:"";position:absolute;right:-80px;top:-80px;width:150px;height:150px;background:#e7c77e25;border-radius:50%;transition:.6s}
+.service-card:after{content:"";position:absolute;bottom:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#c69a43,#f1d99d);transition:.5s}
+.service-card:hover{transform:translateY(-10px);background:white;border-color:#c69a4380;box-shadow:var(--shadow)}
+.service-card:hover:before{transform:scale(2.4)}
+.service-card:hover:after{width:100%}
+.service-card>span{position:absolute;right:20px;top:19px;font-size:11px;color:var(--gold);font-weight:900}
+.service-icon{width:49px;height:49px;display:grid;place-items:center;background:linear-gradient(135deg,#f2e2bc,#e5c987);border-radius:14px;color:#96702c;font-size:23px;margin-bottom:18px;transition:var(--transition)}
+.service-card:hover .service-icon{background:var(--gold);color:white;transform:rotate(-10deg) scale(1.1)}
+.service-card h3{font-size:15px;font-weight:900;margin-bottom:9px;position:relative}
+.service-card p{font-size:11px;line-height:1.9;color:var(--text);margin-bottom:17px;position:relative}
+.service-card b{margin-top:auto;color:var(--gold);font-size:10px;position:relative}
+/* PORTFOLIO */
+.portfolio-section{background:linear-gradient(140deg,#f7f0e3,#fffaf1)}
+.portfolio-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:35px}
+.filter-btn{padding:10px 17px;border:1px solid var(--border);border-radius:30px;background:#ffffffb5;color:var(--text);font-size:10px;font-weight:800;transition:var(--transition)}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(135deg,#c69a43,#98702e);color:white;border-color:transparent;transform:translateY(-3px);box-shadow:0 7px 18px #c69a4340}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.portfolio-item{border:1px solid var(--border);border-radius:18px;background:white;overflow:hidden;box-shadow:0 8px 22px #57401e0d;transition:var(--transition);cursor:pointer}
+.portfolio-item:hover{transform:translateY(-9px);box-shadow:var(--shadow)}
+.portfolio-item.hide{display:none}
+.portfolio-placeholder{height:225px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle,#fff8e8,transparent 60%),linear-gradient(135deg,#e9d6ae,#f7efdf,#dfc38a);color:#a27a35;font:700 85px 'Playfair Display',serif;transition:.5s}
+.portfolio-placeholder:before{content:"";position:absolute;width:145px;height:145px;border:1px solid #a27a3560;border-radius:50%;box-shadow:0 0 0 20px #ffffff25,0 0 0 40px #ffffff15;transition:.6s}
+.portfolio-item:hover .portfolio-placeholder:before{transform:scale(1.4) rotate(30deg)}
+.portfolio-info{padding:20px}
+.portfolio-info h3{font-size:14px;font-weight:900;margin-bottom:4px}
+.portfolio-info span{font-size:10px;color:var(--gold);font-weight:800}
+/* EXPERIENCE */
+.experience-section{background:var(--white)}
+.timeline{max-width:850px;margin:auto;position:relative;padding-left:40px}
+.timeline:before{content:"";position:absolute;left:9px;top:8px;bottom:10px;width:2px;background:linear-gradient(#c69a43,#ead7ad,#ffffff)}
+.timeline-item{position:relative;margin-bottom:25px}
+.timeline-dot{position:absolute;left:-39px;top:28px;width:17px;height:17px;border:4px solid #f5ead2;background:var(--gold);border-radius:50%;box-shadow:0 0 0 5px #c69a4320;transition:.3s}
+.timeline-item:hover .timeline-dot{transform:scale(1.3)}
+.timeline-card{padding:27px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(135deg,#fffefa,#faf4e8);box-shadow:0 7px 22px #57401e0b;transition:var(--transition)}
+.timeline-card:hover{transform:translateX(7px);box-shadow:var(--shadow);border-color:#c69a4380}
+.timeline-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:17px;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:1px}
+.working{color:#63936a;display:flex;align-items:center;gap:7px}
+.working i{width:7px;height:7px;border-radius:50%;background:#69a476;animation:pulse 2s infinite}
+.timeline-card h3{font-size:20px;font-weight:900}
+.timeline-card h4{font-size:13px;color:var(--gold);margin:3px 0 12px}
+.timeline-card>p{font-size:12px;line-height:1.9;color:var(--text);margin-bottom:18px}
+/* CONTACT */
+.contact-section{background:radial-gradient(circle at 10% 20%,#e6c77e25,transparent 35%),linear-gradient(135deg,#f2e8d5,#fffaf1)}
+.contact-grid{display:grid;grid-template-columns:1fr .95fr;gap:50px;align-items:start}
+.contact-copy{padding-top:20px}
+.contact-copy>p:not(.section-tag){font-size:13px;line-height:1.9;color:var(--text);margin-bottom:25px}
+.contact-detail{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;margin-bottom:11px;background:#ffffffc9;border:1px solid var(--border);border-radius:13px;transition:var(--transition)}
+.contact-detail:hover{transform:translateX(5px);background:white;box-shadow:var(--shadow)}
+.contact-detail span{font-size:11px;color:var(--text);font-weight:700}
+.contact-detail strong{font-size:12px;color:#98702e;overflow-wrap:anywhere}
+.contact-action{width:100%;margin-top:11px}
+/* PROJECT FORM - NAME, SERVICE, DETAILS, BUDGET, DEADLINE */
+.contact-form{width:100%;padding:30px;background:#fffefa;border:1px solid #c69a4350;border-radius:22px;box-shadow:0 18px 50px #57401e15;position:relative;overflow:hidden}
+.contact-form:before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#b88936,#f0d99e,#b88936)}
+.contact-form h3{font:700 25px 'Playfair Display',serif;margin-bottom:21px;color:var(--dark)}
+.contact-form label{display:block;font-size:11px;font-weight:800;color:var(--dark);margin:16px 0 7px}
+.contact-form input,.contact-form select,.contact-form textarea{display:block;width:100%;padding:13px 14px;border:1px solid #e7dece;border-radius:10px;background:#fcfaf5;color:#29251f;font-size:12px;outline:none;transition:var(--transition)}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:#a69c8d}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--gold);background:white;box-shadow:0 0 0 4px #c69a431c;transform:translateY(-2px)}
+.contact-form select{cursor:pointer}
+.contact-form textarea{min-height:120px;resize:vertical;line-height:1.7}
+.contact-form select option{background:white;color:var(--dark)}
+.submit-btn{width:100%;margin-top:22px;border:0}
+.form-note{text-align:center;color:#918779;font-size:10px;margin-top:12px}
+/* FOOTER */
+.footer{background:#29251f;color:white;padding:48px 0 18px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:28px;border-bottom:1px solid #ffffff20}
+.footer .brand strong{color:white}
+.footer .brand small{color:#e0c17a}
+.footer-inner>p{font-size:11px;color:#c6bcae}
+.footer-inner>a:last-child{font-size:11px;color:#e4c477;font-weight:800;transition:.3s}
+.footer-inner>a:last-child:hover{color:white;transform:translateY(-3px)}
+.footer-bottom{text-align:center;padding-top:20px}
+.footer-bottom p{font-size:10px;color:#a99f91}
+/* ANIMATIONS */
+@keyframes pulse{0%,100%{box-shadow:0 0 0 5px #73a47b20}50%{box-shadow:0 0 0 10px #73a47b08}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.reveal{animation:fadeUp .8s both}
+.reveal:nth-child(2){animation-delay:.1s}
+.reveal:nth-child(3){animation-delay:.18s}
+.reveal:nth-child(4){animation-delay:.25s}
+/* TABLET */
+@media(max-width:1050px){
+.nav-menu{gap:1px}
+.nav-menu a{padding:9px 8px;font-size:10px}
+.hero-grid{gap:30px}
+.hero h1{font-size:58px}
+.about-grid{gap:40px}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+}
+/* MOBILE NAVIGATION */
+@media(max-width:768px){
+.section{padding:70px 0}
+.nav-inner{min-height:72px}
+.menu-toggle{display:grid;place-items:center}
+.nav-menu{position:absolute;top:72px;left:4%;right:4%;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:15px;background:#fffefa;backdrop-filter:blur(18px);border:1px solid var(--border);border-radius:17px;box-shadow:0 18px 40px #29251f20;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-12px);transition:var(--transition)}
+.nav-menu.open,.nav-menu.active{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.nav-menu a{font-size:12px;padding:12px 15px}
+.nav-menu .nav-btn{text-align:center;margin:5px 0 0}
+.hero{padding:70px 0}
+.hero-grid{grid-template-columns:1fr;gap:45px}
+.hero-content{text-align:center}
+.hero-text{margin:0 auto 25px}
+.hero-buttons{justify-content:center}
+.hero-mini{justify-content:center;text-align:left}
+.hero-visual{min-height:410px}
+.portrait-frame{width:310px;height:385px}
+.floating-card{left:0;bottom:30px}
+.round-text{right:0}
+.about-grid{grid-template-columns:1fr;gap:38px}
+.about-photo{width:min(100%,390px);margin:auto}
+.about-content{text-align:center}
+.about-content .tags{justify-content:center}
+.skills-grid{grid-template-columns:repeat(2,1fr)}
+.portfolio-grid{grid-template-columns:repeat(2,1fr)}
+.contact-grid{grid-template-columns:1fr;gap:35px}
+}
+/* SMALL MOBILE */
+@media(max-width:500px){
+.container{width:90%}
+.section{padding:60px 0}
+.hero{padding:60px 0}
+.hero h1{font-size:clamp(38px,10vw,49px);letter-spacing:-2px}
+.hero-intro{font-size:9px}
+.eyebrow{font-size:8px;padding:9px 12px}
+.hero-text{font-size:12px}
+.hero-buttons{flex-direction:column}
+.hero-buttons .btn{width:100%}
+.hero-mini{gap:16px}
+.hero-mini strong{font-size:10px}
+.hero-mini span{font-size:8px}
+.hero-visual{min-height:345px}
+.portrait-frame{width:255px;height:320px}
+.floating-card{left:-5px;bottom:18px;padding:11px;font-size:10px}
+.round-text{width:85px;height:85px;right:-5px;top:5px;font-size:7px}
+.about-photo img{height:350px}
+.about-content h2,.section-heading h2,.contact-copy h2{font-size:35px}
+.skills-grid{grid-template-columns:1fr}
+.skill-card{min-height:auto;padding:22px}
+.services-grid{grid-template-columns:1fr}
+.service-card{min-height:230px}
+.portfolio-grid{grid-template-columns:1fr}
+.portfolio-placeholder{height:220px}
+.portfolio-filters{gap:7px}
+.filter-btn{padding:9px 12px;font-size:9px}
+.timeline{padding-left:31px}
+.timeline-dot{left:-30px}
+.timeline-card{padding:20px 16px}
+.timeline-card h3{font-size:17px}
+.timeline-meta{font-size:8px}
+.contact-form{padding:23px 16px}
+.contact-form h3{font-size:22px}
+.contact-detail{align-items:flex-start;flex-direction:column}
+.footer-inner{flex-direction:column;text-align:center}
+}
+/* VERY SMALL SCREENS */
+@media(max-width:350px){
+.hero h1{font-size:35px}
+.portrait-frame{width:220px;height:280px}
+.contact-form{padding:18px 12px}
+.hero-mini{gap:10px}
+}
+/* IMAGE INTERACTIONS */
+.about-photo img,.portrait-frame img,.portfolio-placeholder,.service-icon,.brand-logo{will-change:transform}
+::selection{background:#d8b66d;color:#29251f}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#f5eddf}
+::-webkit-scrollbar-thumb{background:linear-gradient(#d9b66e,#a67b35);border-radius:20px}
+::-webkit-scrollbar-thumb:hover{background:#896326}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* END OF COMPLETE CSS */
 
-<title>Sharafat Abbas | Graphic Designer & Creative Professional</title>
 
-<meta name="description" content="Official portfolio of Sharafat Abbas. Professional graphic design, logo design, YouTube thumbnails, photo editing and creative services.">
+/* =========================================================
+   PORTFOLIO CATEGORY GALLERY + IMAGE VIEWER
+========================================================= */
+.portfolio-item[role="button"]:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.portfolio-item[hidden] { display: none !important; }
+.portfolio-item img { width: 100%; height: 100%; object-fit: cover; }
+.portfolio-placeholder > img { position: relative; z-index: 1; }
+.portfolio-gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  padding: clamp(16px, 4vw, 42px);
+  overflow-y: auto;
+  background: rgba(25, 21, 15, .94);
+  backdrop-filter: blur(12px);
+}
+.portfolio-gallery.is-open { display: block; animation: galleryFadeIn .25s ease both; }
+.gallery-panel {
+  width: min(1120px, 100%);
+  min-height: min(600px, calc(100vh - 2 * clamp(16px, 4vw, 42px)));
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 38px);
+  border: 1px solid rgba(230, 199, 127, .35);
+  border-radius: 22px;
+  background: #fbf8f0;
+  box-shadow: 0 25px 80px rgba(0,0,0,.3);
+}
+.gallery-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+.gallery-kicker { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: 2.4px; }
+.gallery-topbar h2 { margin: 3px 0 4px; font: 700 clamp(27px, 4vw, 40px) 'Playfair Display', serif; color: var(--dark); }
+.gallery-subtitle { color: var(--text); font-size: 12px; }
+.gallery-close, .viewer-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: white;
+  color: #8f692b;
+  font-size: 29px;
+  line-height: 1;
+  cursor: pointer;
+  transition: .25s ease;
+}
+.gallery-close:hover, .viewer-close:hover { color: white; background: var(--gold); transform: rotate(90deg); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+.gallery-tile {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+  text-align: left;
+  cursor: zoom-in;
+  box-shadow: 0 7px 22px rgba(65,48,22,.08);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.gallery-tile:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.gallery-tile img { display: block; width: 100%; height: 190px; object-fit: cover; background: #eee5d5; }
+.gallery-tile span { display: block; padding: 11px 13px; color: var(--dark); font-size: 12px; font-weight: 800; }
+.gallery-empty {
+  max-width: 620px;
+  margin: 35px auto;
+  padding: 24px;
+  border: 1px dashed #c69a4380;
+  border-radius: 14px;
+  color: var(--text);
+  background: #fffefa;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.gallery-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 65px 70px 48px;
+  background: rgba(10, 9, 8, .97);
+}
+.gallery-viewer.is-open { display: flex; }
+.viewer-figure { display: flex; flex-direction: column; align-items: center; max-width: 100%; max-height: 100%; margin: 0; }
+.viewer-image { display: block; max-width: min(82vw, 1100px); max-height: 76vh; width: auto; height: auto; object-fit: contain; border-radius: 10px; box-shadow: 0 18px 65px rgba(0,0,0,.45); }
+.viewer-caption { margin-top: 13px; color: #f1dfb8; font-size: 13px; text-align: center; }
+.viewer-count { position: absolute; bottom: 17px; left: 0; right: 0; color: #d8c9a9; font-size: 11px; text-align: center; }
+.viewer-close, .viewer-prev, .viewer-next {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+.viewer-close { top: 18px; right: 20px; font-size: 30px; }
+.viewer-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.viewer-next { right: 18px; top: 50%; transform: translateY(-50%); }
+.viewer-prev:hover, .viewer-next:hover, .viewer-close:hover { background: var(--gold); color: #211b10; }
+body.gallery-open { overflow: hidden; }
+@keyframes galleryFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 600px) {
+  .portfolio-gallery { padding: 10px; }
+  .gallery-panel { padding: 18px 13px; border-radius: 16px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gallery-tile img { height: 145px; }
+  .gallery-tile span { padding: 9px; font-size: 10px; }
+  .gallery-viewer { gap: 0; padding: 60px 8px 48px; }
+  .viewer-image { max-width: 88vw; max-height: 68vh; }
+  .viewer-prev { left: 7px; }
+  .viewer-next { right: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-gallery.is-open { animation: none; }
+  .gallery-tile, .gallery-close, .viewer-prev, .viewer-next, .viewer-close { transition: none; }
+}
 
-<link rel="stylesheet" href="style.css">
+/* NATURAL REAL-LIFE SCROLL ANIMATION */
 
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 45px, 0);
+  filter: blur(5px);
+
+  transition:
+    opacity 0.85s ease-out,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.85s ease-out;
+
+  will-change: opacity, transform, filter;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+/* Natural stagger for cards */
+.reveal:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.reveal:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.reveal:nth-child(4) {
+  transition-delay: 260ms;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.show {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* ACTIVE NAVBAR LINK */
+.nav-menu a.active,
+#navMenu a.active {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #6c63ff, #8b5cf6);
+  border-radius: 8px;
+  padding: 10px 16px;
+  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.35);
+  transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.nav-menu a:hover,
+#navMenu a:hover {
+  color: #8b5cf6;
+  transition: all 0.3s ease;
+}
+
+/* ACTIVE HOVER */
+.nav-menu a.active:hover,
+#navMenu a.active:hover {
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+/* HIRE ME NAVBAR BUTTON TEXT FIX */
+.nav-menu .nav-btn {
+  color: #ffffff !important;
+  background: #29251f;
+  font-weight: 800;
+}
+
+.nav-menu .nav-btn:hover {
+  color: #ffffff !important;
+  background: #c69a43;
+}
+.reveal{animation:fadeUp .8s both}
+.reveal:nth-child(2){animation-delay:.1s}
+.reveal:nth-child(3){animation-delay:.18s}
+.reveal:nth-child(4){animation-delay:.25s}
+
+/* =====================================
+   SMOOTH SCROLL REVEAL ANIMATION
+===================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(55px);
+  filter: blur(8px);
+
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s ease;
+
+  will-change: opacity, transform, filter;
+}
+
+/* When element enters the screen */
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Smooth stagger effect for cards */
+.skill-card.reveal,
+.service-card.reveal,
+.portfolio-item.reveal,
+.timeline-item.reveal {
+  transition-delay: 0.08s;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.show {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+
+
+/* ===== Unified Login / Dashboard / Live Preview (same cream-gold theme) ===== */
+.view{display:none}
+.view.active{display:block}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px;background:linear-gradient(135deg,#fbf8f0,#f3e9d6 55%,#fffaf0)}
+.login-card{width:100%;max-width:440px;background:#fffefa;border:1px solid var(--border);border-radius:24px;padding:38px 32px;box-shadow:var(--shadow);text-align:center}
+.login-logo{width:62px;height:62px;margin:0 auto 16px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#e7c77e,#ae8135);color:#fff;font:700 26px 'Playfair Display',serif}
+.login-card h1{font-size:30px;margin-bottom:6px}
+.login-card .subtitle{color:var(--text);margin-bottom:24px}
+.login-card label{display:block;text-align:left;font-weight:700;font-size:14px;margin:16px 0 7px}
+.login-card input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;font-size:15px;outline:none}
+.login-card input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c69a4322}
+.login-btn{width:100%;margin-top:22px;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#29251f,#484034);color:#fff;font-weight:800;font-size:15px;cursor:pointer;transition:var(--transition)}
+.login-btn:hover{background:linear-gradient(135deg,#c69a43,#97702d);transform:translateY(-2px)}
+.login-btn:disabled{opacity:.6;cursor:wait}
+#loginMessage{margin-top:14px;color:#b23b3b;font-size:14px;min-height:20px}
+.back-link{display:inline-block;margin-top:16px;color:#98702c;font-weight:700;font-size:14px}
+.dash-topbar{position:sticky;top:0;z-index:50;background:rgba(255,254,250,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.dash-topbar h2{font-size:21px}.dash-topbar h2 span{color:var(--gold)}
+.dash-topbar p{color:var(--text);font-size:12px}
+.dash-actions{display:flex;gap:10px;flex-wrap:wrap}
+.dbtn{cursor:pointer;border:none;border-radius:10px;padding:11px 18px;font-weight:800;font-size:14px;transition:var(--transition)}
+.dbtn.gold{background:linear-gradient(135deg,#c69a43,#97702d);color:#fff}
+.dbtn.dark{background:var(--dark);color:#fff}
+.dbtn.red{background:#a83d3d;color:#fff}
+.dbtn.ghost{background:#f4ecdc;color:#80602c;border:1px solid var(--border)}
+.dbtn:hover{transform:translateY(-2px)}
+.dbtn:disabled{opacity:.6;cursor:wait}
+.dash-container{max-width:1220px;margin:auto;padding:28px 20px 60px}
+.dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:24px}
+.dstat{background:#fffefa;border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.dstat p{color:var(--text);font-size:13px}.dstat h3{color:var(--gold);font-size:30px;margin-top:6px}
+.dash-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
+.dpanel{background:#fffefa;border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:22px;box-shadow:var(--shadow)}
+.dpanel h2{font-size:20px;margin-bottom:18px}.dpanel h2 span{color:var(--gold)}
+.dform-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dfield{display:flex;flex-direction:column;gap:7px}.dfield.full{grid-column:1/-1}
+.dfield label{font-size:13px;font-weight:700}
+.dfield input,.dfield select,.dfield textarea{width:100%;background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:14px;outline:none;font-family:inherit}
+.dfield input:focus,.dfield select:focus,.dfield textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c69a4322}
+.dfield textarea{resize:vertical;min-height:84px}
+.dfield input[type=file]{border-style:dashed;padding:14px}
+.dfield input[type=checkbox]{width:auto;accent-color:var(--gold)}
+.dcheckbox{display:flex;align-items:center;gap:9px;font-weight:700}
+.dactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#dashMessage{margin-top:14px;font-size:14px;overflow-wrap:anywhere}
+.success-text{color:#2e7d4f}.error-text{color:#b23b3b}
+.preview-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+.preview-media{height:210px;background:linear-gradient(135deg,#f3e4bf,#e7ce94);display:flex;align-items:center;justify-content:center;color:#98702e;font:700 34px 'Playfair Display',serif;overflow:hidden}
+.preview-media img{width:100%;height:100%;object-fit:cover}
+.preview-body{padding:16px}
+.preview-body h3{margin-bottom:5px;overflow-wrap:anywhere}
+.preview-body p{color:var(--text);font-size:13px;overflow-wrap:anywhere}
+.pstatus{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;margin-top:10px}
+.pstatus.on{background:#e2f2e4;color:#2e7d4f}.pstatus.off{background:#f7ead0;color:#98702c}
+.live-note{margin-top:14px;color:var(--text);font-size:13px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.project-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.project-card img{width:100%;height:170px;object-fit:cover;background:#f4ecdc}
+.file-preview{height:170px;display:flex;justify-content:center;align-items:center;background:#f4ecdc;color:var(--gold);font:700 30px 'Playfair Display',serif}
+.project-info{padding:14px}.project-info h3{font-size:16px;margin-bottom:6px;overflow-wrap:anywhere}
+.project-info p{color:var(--text);font-size:12px;margin-bottom:7px;overflow-wrap:anywhere}
+.status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800;margin:4px 0 10px}
+.published{background:#e2f2e4;color:#2e7d4f}.unpublished{background:#f7ead0;color:#98702c}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap}.card-actions button{font-size:11px;padding:8px 10px}
+.empty{color:var(--text);text-align:center;padding:30px;grid-column:1/-1}
+#dashLoading{text-align:center;color:var(--gold);padding:20px;font-weight:800}
+@media(max-width:900px){.dash-layout{grid-template-columns:1fr}}
+@media(max-width:650px){.dash-stats{grid-template-columns:1fr}.dform-grid{grid-template-columns:1fr}.dfield.full{grid-column:auto}.dpanel{padding:17px}}
+
+</style>
 </head>
-
 <body>
+<div id="siteView" class="view active">
 
-<!-- ================= NAVBAR ================= -->
 
-<header class="navbar" id="navbar">
+<!-- HEADER -->
+
+<header class="navbar" id="header">
 
 <div class="nav-inner">
 
 <a href="#home" class="brand">
-
 <div class="brand-logo">SA</div>
-
 <div>
-<strong>SHARAFAT ABBAS</strong>
-<small>CREATIVE DESIGNER</small>
+<strong>SHARAFAT.</strong>
+<small>CREATIVE PORTFOLIO</small>
 </div>
-
 </a>
 
-<button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">
-☰
-</button>
+<button class="menu-toggle" id="menuToggle"
+type="button" aria-label="Open menu"
+aria-expanded="false" aria-controls="navMenu">☰</button>
 
 <nav class="nav-menu" id="navMenu">
 
-<a href="#home" class="active">Home</a>
-
+<a href="#home">Home</a>
 <a href="#about">About</a>
-
 <a href="#skills">Skills</a>
-
 <a href="#services">Services</a>
-
 <a href="#portfolio">Portfolio</a>
-
 <a href="#experience">Experience</a>
-
-<a href="#contact">Contact</a>
-
-<a href="admin-login.html" class="admin-login-btn">Admin Login</a>
-
-<a href="#contact" class="nav-btn">Hire Me</a>
+<a href="#login" data-view-link="login">Admin</a>
+<a href="#contact" class="nav-btn">Hire Me ↗</a>
 
 </nav>
-
 </div>
 </header>
 
 
-<!-- ================= HERO ================= -->
+<main>
+
+<!-- HERO SECTION -->
 
 <section class="hero" id="home">
 
@@ -75,34 +684,27 @@
 <div class="hero-content reveal">
 
 <div class="eyebrow">
-
 <span class="green-dot"></span>
-
 AVAILABLE FOR CREATIVE PROJECTS
-
 </div>
 
-<p class="hero-intro">
-HELLO, I'M SHARAFAT ABBAS
-</p>
+<p class="hero-intro">HELLO, I'M SHARAFAT ABBAS</p>
 
 <h1>
-Creative <span class="gold">Designer</span>
-& Digital Artist
+Professional<br>
+<span class="gold">Graphic Designer.</span>
 </h1>
 
 <p class="hero-text">
-
-I create beautiful, meaningful and professional digital designs.
-From stunning logos and graphic designs to YouTube thumbnails
-and creative photo editing, I turn ideas into visual experiences.
-
+I create impactful visual identities, professional logos,
+creative graphics and digital experiences. I also work
+in e-commerce marketplaces and data management.
 </p>
 
 <div class="hero-buttons">
 
 <a href="#portfolio" class="btn btn-dark">
-Explore My Work →
+Explore My Work ↗
 </a>
 
 <a href="#contact" class="btn btn-outline">
@@ -114,22 +716,16 @@ Let's Work Together
 <div class="hero-mini">
 
 <div>
-<strong>Creative</strong>
-<span>Design Thinking</span>
+<strong>Graphic Design</strong>
+<span>My Primary Profession</span>
 </div>
 
 <div>
-<strong>Professional</strong>
-<span>Quality Work</span>
-</div>
-
-<div>
-<strong>Dedicated</strong>
-<span>Client Support</span>
+<strong>Freelancer</strong>
+<span>Creative & Digital Work</span>
 </div>
 
 </div>
-
 </div>
 
 
@@ -139,32 +735,26 @@ Let's Work Together
 
 <img
 src="https://i.postimg.cc/d0TKWL26/file-0000000041f08211890b82799697d94d.png"
-alt="Sharafat Abbas"
->
+alt="Sharafat Abbas Graphic Designer">
 
 </div>
 
 <div class="floating-card">
-
 <span class="green-dot"></span>
-Available for Work
-
-<small>Let's create something amazing</small>
-
+Graphic Designer
+<small>Creative Professional</small>
 </div>
 
 <div class="round-text">
-CREATIVITY • PASSION • DESIGN
+CREATIVITY • DESIGN • IDENTITY •
 </div>
 
 </div>
-
 </div>
-
 </section>
 
 
-<!-- ================= ABOUT ================= -->
+<!-- ABOUT SECTION -->
 
 <section class="section about" id="about">
 
@@ -174,15 +764,12 @@ CREATIVITY • PASSION • DESIGN
 
 <img
 src="https://i.postimg.cc/d0TKWL26/file-0000000041f08211890b82799697d94d.png"
-alt="About Sharafat Abbas"
->
+alt="Sharafat Abbas"
+loading="lazy">
 
 <div class="photo-caption">
-
 SHARAFAT ABBAS
-
-<span>GRAPHIC DESIGNER & DIGITAL ARTIST</span>
-
+<span>GRAPHIC DESIGNER</span>
 </div>
 
 </div>
@@ -193,55 +780,49 @@ SHARAFAT ABBAS
 <p class="section-tag">01 / ABOUT ME</p>
 
 <h2>
-Designing Ideas Into
-<span class="gold">Reality.</span>
+Creativity Meets
+<span class="gold">Experience.</span>
 </h2>
 
 <p>
-
-Hello! I'm <strong>Sharafat Abbas</strong>, a passionate
-creative designer who loves transforming ideas into
-attractive and meaningful visual designs.
-
+I'm Sharafat Abbas, a professional Graphic Designer
+and Freelancer passionate about creating meaningful
+visual experiences, attractive designs and memorable
+brand identities.
 </p>
 
 <p>
-
-My creative work includes logo design, graphic design,
-YouTube thumbnails, photo editing, social media graphics
-and other digital creative projects.
-
+My creative work includes logo designing, branding,
+social media graphics, photo editing, video editing
+and ceramic tile designs.
 </p>
 
 <p>
-
-I believe every design should communicate a message,
-create an impression and deliver value to the client.
-
+Alongside my design career, I have experience working
+with Amazon, Walmart and eBay marketplaces, as well
+as data entry and digital operations.
 </p>
 
-<div class="signature">
-Sharafat Abbas
-</div>
+<p>
+Currently, I am working as a
+<strong>Graphic Designer at Ocean Ceramics.</strong>
+</p>
+
+<div class="signature">Sharafat Abbas</div>
 
 <div class="tags">
-
-<span>Graphic Design</span>
-<span>Logo Design</span>
-<span>Photo Editing</span>
-<span>Thumbnail Design</span>
-<span>Creative Thinking</span>
-
+<span>GRAPHIC DESIGN</span>
+<span>FREELANCING</span>
+<span>E-COMMERCE</span>
+<span>DATA ENTRY</span>
 </div>
 
 </div>
-
 </div>
-
 </section>
 
 
-<!-- ================= SKILLS ================= -->
+<!-- SKILLS SECTION -->
 
 <section class="section skills-section" id="skills">
 
@@ -252,11 +833,13 @@ Sharafat Abbas
 <p class="section-tag">02 / MY EXPERTISE</p>
 
 <h2>
-Creative <span class="gold">Skills.</span>
+Skills &
+<span class="gold">Capabilities.</span>
 </h2>
 
 <p>
-Skills and creative abilities that bring ideas to life.
+Creative and professional skills across graphic design,
+digital tools and online business.
 </p>
 
 </div>
@@ -265,39 +848,57 @@ Skills and creative abilities that bring ideas to life.
 <div class="skills-grid">
 
 <div class="skill-card reveal">
-<span>✦</span>
-<h3>Logo Design</h3>
-<p>Unique and memorable brand identities.</p>
-</div>
-
-<div class="skill-card reveal">
-<span>✎</span>
+<span>✳</span>
 <h3>Graphic Design</h3>
-<p>Professional and attractive visual compositions.</p>
-</div>
-
-<div class="skill-card reveal">
-<span>▶</span>
-<h3>YouTube Thumbnails</h3>
-<p>Eye-catching thumbnails designed to attract viewers.</p>
+<p>Creative visuals, promotional graphics and professional layouts.</p>
 </div>
 
 <div class="skill-card reveal">
 <span>◈</span>
-<h3>Photo Editing</h3>
-<p>Creative photo enhancement and professional editing.</p>
+<h3>Logo Designing</h3>
+<p>Professional logos, brand identity and typography.</p>
 </div>
 
 <div class="skill-card reveal">
 <span>▣</span>
-<h3>Social Media Design</h3>
-<p>Creative visuals for social media platforms.</p>
+<h3>Photo Editing</h3>
+<p>Image enhancement, retouching and creative editing.</p>
+</div>
+
+<div class="skill-card reveal">
+<span>▶</span>
+<h3>Video Editing</h3>
+<p>Short-form videos, reels and promotional content.</p>
+</div>
+
+<div class="skill-card reveal">
+<span>▤</span>
+<h3>Amazon</h3>
+<p>Marketplace tasks, product information and e-commerce support.</p>
+</div>
+
+<div class="skill-card reveal">
+<span>◇</span>
+<h3>Walmart & eBay</h3>
+<p>Marketplace operations and product data handling.</p>
+</div>
+
+<div class="skill-card reveal">
+<span>⌘</span>
+<h3>Data Entry</h3>
+<p>Accurate data processing and spreadsheet management.</p>
+</div>
+
+<div class="skill-card reveal">
+<span>▧</span>
+<h3>MS Office</h3>
+<p>MS Word and MS Excel, document and data management.</p>
 </div>
 
 <div class="skill-card reveal">
 <span>✧</span>
-<h3>Creative Concepts</h3>
-<p>Turning ideas into meaningful digital artwork.</p>
+<h3>Tile Designing</h3>
+<p>Ceramic tile patterns, textures and visual design concepts.</p>
 </div>
 
 </div>
@@ -305,26 +906,24 @@ Skills and creative abilities that bring ideas to life.
 
 <div class="tools reveal">
 
-<strong>CREATIVE TOOLS & WORKFLOW</strong>
+<strong>DESIGN TOOLS</strong>
 
 <div class="tags">
-
 <span>Photoshop</span>
-<span>Illustrator</span>
+<span>Photopea</span>
 <span>Canva</span>
-<span>Photo Editing</span>
-<span>Digital Design</span>
-
+<span>CapCut</span>
+<span>InShot</span>
+<span>MS Word</span>
+<span>MS Excel</span>
 </div>
 
 </div>
-
 </div>
-
 </section>
 
 
-<!-- ================= SERVICES ================= -->
+<!-- SERVICES SECTION -->
 
 <section class="section services-section" id="services">
 
@@ -335,11 +934,12 @@ Skills and creative abilities that bring ideas to life.
 <p class="section-tag">03 / WHAT I DO</p>
 
 <h2>
-My Creative <span class="gold">Services.</span>
+My Creative
+<span class="gold">Services.</span>
 </h2>
 
 <p>
-Professional design solutions for your creative needs.
+Explore my professional services and choose the one you need.
 </p>
 
 </div>
@@ -347,87 +947,77 @@ Professional design solutions for your creative needs.
 
 <div class="services-grid">
 
-<div class="service-card reveal">
-
+<a href="#contact" class="service-card reveal">
 <span>01</span>
+<div class="service-icon">✳</div>
+<h3>Graphic Designing</h3>
+<p>Social media posts, banners, flyers, advertisements and creative graphics.</p>
+<b>Request This Service ↗</b>
+</a>
 
-<div class="service-icon">✦</div>
-
-<h3>Logo Design</h3>
-
-<p>
-Modern, professional and memorable logo designs
-for brands and businesses.
-</p>
-
-<b>Explore Service →</b>
-
-</div>
-
-
-<div class="service-card reveal">
-
+<a href="#contact" class="service-card reveal">
 <span>02</span>
-
-<div class="service-icon">▣</div>
-
-<h3>Graphic Design</h3>
-
-<p>
-Creative graphic designs, banners, posters
-and promotional materials.
-</p>
-
-<b>Explore Service →</b>
-
-</div>
-
-
-<div class="service-card reveal">
-
-<span>03</span>
-
-<div class="service-icon">▶</div>
-
-<h3>YouTube Thumbnail</h3>
-
-<p>
-Attractive and engaging thumbnails
-for YouTube creators and channels.
-</p>
-
-<b>Explore Service →</b>
-
-</div>
-
-
-<div class="service-card reveal">
-
-<span>04</span>
-
 <div class="service-icon">◈</div>
+<h3>Logo Designing</h3>
+<p>Modern, minimal, luxury and professional logo design with brand identity.</p>
+<b>Request This Service ↗</b>
+</a>
 
+<a href="#contact" class="service-card reveal">
+<span>03</span>
+<div class="service-icon">▣</div>
+<h3>YouTube Thumbnails</h3>
+<p>Attractive thumbnails designed to make videos stand out.</p>
+<b>Request This Service ↗</b>
+</a>
+
+<a href="#contact" class="service-card reveal">
+<span>04</span>
+<div class="service-icon">▧</div>
 <h3>Photo Editing</h3>
+<p>Professional photo enhancement, retouching and image editing.</p>
+<b>Request This Service ↗</b>
+</a>
 
-<p>
-Professional photo retouching,
-enhancement and creative editing.
-</p>
+<a href="#contact" class="service-card reveal">
+<span>05</span>
+<div class="service-icon">▶</div>
+<h3>Video Editing</h3>
+<p>Reels, short videos, promotional clips and social media editing.</p>
+<b>Request This Service ↗</b>
+</a>
 
-<b>Explore Service →</b>
+<a href="#contact" class="service-card reveal">
+<span>06</span>
+<div class="service-icon">▤</div>
+<h3>Amazon / Walmart / eBay</h3>
+<p>Marketplace support, product information and e-commerce tasks.</p>
+<b>Request This Service ↗</b>
+</a>
+
+<a href="#contact" class="service-card reveal">
+<span>07</span>
+<div class="service-icon">⌘</div>
+<h3>Data Entry</h3>
+<p>Data organization, Excel sheets, typing and information management.</p>
+<b>Request This Service ↗</b>
+</a>
+
+<a href="#contact" class="service-card reveal">
+<span>08</span>
+<div class="service-icon">✧</div>
+<h3>Ceramic Tile Designing</h3>
+<p>Creative tile patterns, surface designs and decorative concepts.</p>
+<b>Request This Service ↗</b>
+</a>
 
 </div>
-
 </div>
-
-</div>
-
 </section>
 
+<!-- PORTFOLIO SECTION -->
 
-<!-- ================= PORTFOLIO ================= -->
-
-<section class="portfolio-section" id="portfolio">
+<section class="section portfolio-section" id="portfolio">
 
 <div class="container">
 
@@ -439,84 +1029,82 @@ enhancement and creative editing.
 My <span class="gold">Portfolio.</span>
 </h2>
 
-<p>
-Explore creative projects by category.
-</p>
+<p>Explore creative projects by category.</p>
 
 </div>
 
-
-<!-- PORTFOLIO FILTERS -->
 
 <div class="portfolio-filters reveal">
 
-<button
-type="button"
-class="filter-btn active"
-data-filter="all"
->
-All
-</button>
+<button type="button" class="filter-btn active" data-filter="all">All Projects</button>
 
-<button
-type="button"
-class="filter-btn"
-data-filter="logo"
->
-Logo Design
-</button>
+<button type="button" class="filter-btn" data-filter="logo">Logo</button>
 
-<button
-type="button"
-class="filter-btn"
-data-filter="graphic"
->
-Graphic Design
-</button>
+<button type="button" class="filter-btn" data-filter="graphic">Graphic Design</button>
 
-<button
-type="button"
-class="filter-btn"
-data-filter="thumbnail"
->
-YouTube Thumbnails
-</button>
+<button type="button" class="filter-btn" data-filter="thumbnail">Thumbnails</button>
 
-<button
-type="button"
-class="filter-btn"
-data-filter="photo"
->
-Photo Editing
-</button>
+<button type="button" class="filter-btn" data-filter="photo">Photo Editing</button>
 
-<button
-type="button"
-class="filter-btn"
-data-filter="tile"
->
-Tile Design
-</button>
+<button type="button" class="filter-btn" data-filter="tile">Tile Design</button>
 
 </div>
 
 
-<!-- SUPABASE DYNAMIC PORTFOLIO GRID -->
+<div class="portfolio-grid" id="portfolioGrid">
 
-<div
-class="portfolio-grid"
-id="portfolioGrid"
-aria-live="polite"
->
+<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="logo">
+<div class="portfolio-placeholder">
+    <img
+      src="https://pnjmllbzemczybbjylgm.supabase.co/storage/v1/object/public/portfolio-images/6f1509fb-7fd5-48a9-bcb7-7d671c4d7af7/1796359363029_file_00000000b9148211ad4bf87c9b9e82f5.png"
+      alt="Premium Logo Design"
+    >
+  
+  </div>
+  <div class="portfolio-info">
+    <h3>Premium Logo Design</h3>
+    <span>Logo Design & Brand Identity</span>
+  </div>
+</div>
 
+<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="thumbnail">
+<div class="portfolio-placeholder">▶</div>
+<div class="portfolio-info">
+<h3>YouTube Thumbnail</h3>
+<span>Thumbnail Design</span>
+</div>
+</div>
+
+<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="photo">
+<div class="portfolio-placeholder">◇</div>
+<div class="portfolio-info">
+<h3>Photo Editing Project</h3>
+<span>Photo Editing</span>
+</div>
+</div>
+
+<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="tile">
+<div class="portfolio-placeholder">▦</div>
+<div class="portfolio-info">
+<h3>Ceramic Tile Concept</h3>
+<span>Tile Design</span>
+</div>
+</div>
+
+<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="graphic">
+<div class="portfolio-placeholder">✧</div>
+<div class="portfolio-info">
+<h3>Digital Creative Artwork</h3>
+<span>Digital Design</span>
+</div>
 </div>
 
 </div>
-
+</div>
 </section>
 
 
-<!-- ================= EXPERIENCE ================= -->
+<!-- EXPERIENCE SECTION -->
 
 <section class="section experience-section" id="experience">
 
@@ -527,344 +1115,1669 @@ aria-live="polite"
 <p class="section-tag">05 / MY JOURNEY</p>
 
 <h2>
-Creative <span class="gold">Journey.</span>
+Professional <span class="gold">Experience.</span>
 </h2>
 
-<p>
-My professional experience and creative development.
-</p>
+<p>My professional journey across creative design and digital work.</p>
 
 </div>
 
 
 <div class="timeline">
 
-<div class="timeline-item reveal">
+<article class="timeline-item reveal">
 
 <div class="timeline-dot"></div>
 
 <div class="timeline-card">
 
 <div class="timeline-meta">
-
-<span>CREATIVE DEVELOPMENT</span>
-
-<span class="working">
-<i></i> ONGOING
-</span>
-
+<span>CURRENT POSITION</span>
+<span class="working"><i></i> CURRENTLY WORKING</span>
 </div>
 
 <h3>Graphic Designer</h3>
-
-<h4>Freelance Creative Work</h4>
+<h4>Ocean Ceramics</h4>
 
 <p>
-
-Working on creative design projects, developing visual
-concepts and delivering professional digital designs.
-
+Currently working as a Graphic Designer,
+creating visual designs, creative layouts
+and design-related content.
 </p>
 
 <div class="tags">
-
-<span>Logo Design</span>
 <span>Graphic Design</span>
-<span>Photo Editing</span>
-
+<span>Visual Creativity</span>
+<span>Design Concepts</span>
 </div>
 
 </div>
+</article>
 
-</div>
 
-
-<div class="timeline-item reveal">
+<article class="timeline-item reveal">
 
 <div class="timeline-dot"></div>
 
 <div class="timeline-card">
 
 <div class="timeline-meta">
-
-<span>CONTINUOUS LEARNING</span>
-
-<span>CREATIVE GROWTH</span>
-
+<span>FREELANCE EXPERIENCE</span>
+<span>2.5+ YEARS</span>
 </div>
 
-<h3>Digital Creative Designer</h3>
-
-<h4>Personal Projects</h4>
+<h3>Graphic Designer & Freelancer</h3>
+<h4>Independent Freelance Work</h4>
 
 <p>
-
-Continuously improving creative skills through
-personal projects, experimentation and design practice.
-
+Creative design projects including logo concepts,
+branding, digital graphics and visual content.
 </p>
 
 <div class="tags">
-
-<span>Creative Design</span>
-<span>Digital Artwork</span>
-<span>Visual Creativity</span>
-
+<span>Logo Design</span>
+<span>Photoshop</span>
+<span>Photopea</span>
+<span>Canva</span>
 </div>
 
 </div>
+</article>
 
+
+<article class="timeline-item reveal">
+
+<div class="timeline-dot"></div>
+
+<div class="timeline-card">
+
+<div class="timeline-meta">
+<span>E-COMMERCE EXPERIENCE</span>
+</div>
+
+<h3>E-commerce & Marketplace Work</h3>
+<h4>Amazon · Walmart · eBay</h4>
+
+<p>
+Experience with marketplace-related work,
+product information, data handling and
+online business tasks.
+</p>
+
+<div class="tags">
+<span>Amazon</span>
+<span>Walmart</span>
+<span>eBay</span>
+<span>Data Entry</span>
 </div>
 
 </div>
+</article>
 
 </div>
-
+</div>
 </section>
 
 
-<!-- ================= CONTACT ================= -->
+<!-- CONTACT SECTION -->
 
 <section class="section contact-section" id="contact">
 
-<div class="container">
+<div class="container contact-grid">
 
-<div class="section-heading reveal">
-
-<p class="section-tag">06 / GET IN TOUCH</p>
-
-<h2>
-Let's Create Something
-<span class="gold">Amazing.</span>
-</h2>
-
-<p>
-Have a project in mind? Let's discuss your ideas.
-</p>
-
-</div>
-
-
-<div class="contact-grid">
-
-
-<!-- CONTACT INFORMATION -->
 
 <div class="contact-copy reveal">
 
-<p class="section-tag">CONTACT INFORMATION</p>
+<p class="section-tag">06 / LET'S WORK TOGETHER</p>
 
 <h2>
-Let's Work <span class="gold">Together.</span>
+Have a Project in <span class="gold">Mind?</span>
 </h2>
 
 <p>
-
-I'm always interested in discussing new creative
-projects and opportunities.
-
-Feel free to contact me.
-
+Tell me what you need. Select a service,
+explain your project and share your estimated
+budget. Your request will be prepared for WhatsApp.
 </p>
 
 
 <div class="contact-detail">
-
 <span>WhatsApp</span>
-
 <strong>+92 348 4228802</strong>
-
 </div>
-
 
 <div class="contact-detail">
-
 <span>Email</span>
-
 <strong>sharafatabbas575@gmail.com</strong>
-
 </div>
 
+
+<!-- WHATSAPP CONTACT BUTTON -->
 
 <a
 href="https://wa.me/923484228802"
-target="_blank"
-rel="noopener"
 class="btn btn-dark contact-action"
->
+target="_blank"
+rel="noopener noreferrer">
 
-Chat on WhatsApp →
+<span>☏</span>
+Contact Me on WhatsApp ↗
 
 </a>
+
+
+<!-- GMAIL CONTACT BUTTON -->
+
+<a
+href="https://mail.google.com/mail/?view=cm&fs=1&to=sharafatabbas575@gmail.com"
+class="btn btn-outline contact-action"
+target="_blank"
+rel="noopener noreferrer">
+
+<span>✉</span>
+Email Me ↗
+
+</a>
+
 
 </div>
 
 
-<!-- PROJECT FORM -->
+<!-- PROJECT REQUEST FORM -->
 
-<form class="contact-form reveal" id="projectForm">
+<form id="projectForm" class="contact-form reveal">
 
-<h3>Start Your Project</h3>
+<h3>Project Request Form</h3>
 
 
-<label for="clientName">
-Your Name
-</label>
+<label for="clientName">Your Name</label>
 
 <input
 type="text"
 id="clientName"
-name="name"
+name="clientName"
 placeholder="Enter your name"
-required
->
+autocomplete="name"
+required>
 
 
-<label for="serviceType">
-Select Service
-</label>
+<label for="serviceType">Select Your Required Service</label>
 
-<select
-id="serviceType"
-name="service"
-required
->
+<select id="serviceType" name="serviceType" required>
 
 <option value="">Choose a service</option>
 
-<option value="Logo Design">Logo Design</option>
-
-<option value="Graphic Design">Graphic Design</option>
-
-<option value="YouTube Thumbnail">YouTube Thumbnail</option>
-
-<option value="Photo Editing">Photo Editing</option>
-
-<option value="Tile Design">Tile Design</option>
-
-<option value="Other">Other</option>
+<option>Graphic Designing</option>
+<option>Logo Designing & Branding</option>
+<option>YouTube Thumbnail Design</option>
+<option>Photo Editing</option>
+<option>Video Editing</option>
+<option>Amazon Support</option>
+<option>Walmart / eBay Support</option>
+<option>Data Entry</option>
+<option>Ceramic Tile Designing</option>
+<option>Other Creative Work</option>
 
 </select>
 
 
-<label for="projectDetails">
-Project Details
-</label>
+<label for="projectDetails">Project Details</label>
 
 <textarea
 id="projectDetails"
-name="details"
-placeholder="Tell me about your project..."
-required
-></textarea>
+name="projectDetails"
+rows="5"
+placeholder="Describe the work you need..."
+required></textarea>
 
 
-<label for="budget">
-Your Budget
-</label>
+<label for="budget">Your Estimated Budget</label>
 
 <select id="budget" name="budget" required>
 
 <option value="">Select your budget</option>
 
-<option value="Under $20">Under $20</option>
-
-<option value="$20 - $50">$20 - $50</option>
-
-<option value="$50 - $100">$50 - $100</option>
-
-<option value="$100+">$100+</option>
+<option>PKR 1,500 - 5,000</option>
+<option>PKR 5,000 - 10,000</option>
+<option>PKR 10,000 - 20,000</option>
+<option>PKR 20,000 - 50,000</option>
+<option>Above PKR 50,000</option>
+<option>Let's discuss</option>
 
 </select>
 
 
-<label for="deadline">
-Project Deadline
-</label>
+<label for="deadline">Deadline (Optional)</label>
 
 <input
-type="date"
+type="text"
 id="deadline"
 name="deadline"
->
+placeholder="e.g. 5 days">
 
 
-<button
-type="submit"
-class="btn btn-dark submit-btn"
->
+<button type="submit" class="btn btn-dark submit-btn">
 
-Send Project on WhatsApp →
+Send Project Request on WhatsApp ↗
 
 </button>
 
 <p class="form-note">
-Your project details will open in WhatsApp.
+Your WhatsApp will open with your project details ready to send.
 </p>
 
 </form>
 
 </div>
-
-</div>
-
 </section>
 
+</main>
 
-<!-- ================= FOOTER ================= -->
+
+<!-- FOOTER -->
 
 <footer class="footer">
 
-<div class="container">
-
-<div class="footer-inner">
+<div class="container footer-inner">
 
 <a href="#home" class="brand">
 
 <div class="brand-logo">SA</div>
 
 <div>
-
-<strong>SHARAFAT ABBAS</strong>
-
-<small>CREATIVE DESIGNER</small>
-
+<strong>SHARAFAT.</strong>
+<small>GRAPHIC DESIGNER</small>
 </div>
 
 </a>
 
+<p>Creating with purpose. Designing with passion.</p>
 
-<p>
-Creative Ideas. Professional Designs.
-</p>
-
-
-<a href="#home">
-Back to Top ↑
-</a>
+<a href="#home">Back to top ↑</a>
 
 </div>
 
 
-<div class="footer-bottom">
+<div class="container footer-bottom">
 
 <p>
-© <span id="currentYear"></span>
+© <span id="currentYear">2026</span>
 Sharafat Abbas. All Rights Reserved.
 </p>
-
-</div>
 
 </div>
 
 </footer>
 
 
-<!-- SUPABASE LIBRARY -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- WEBSITE JAVASCRIPT -->
-<script src="script.js"></script>
+<!-- PORTFOLIO GALLERY / LIGHTBOX (created and controlled by script.js) -->
 
+
+<!-- JAVASCRIPT FILE -->
+
+
+
+
+</div>
+<section id="loginView" class="view" aria-label="Admin login">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">SA</div>
+      <h1>Admin <span class="gold">Login</span></h1>
+      <p class="subtitle">Sharafat Abbas Portfolio Dashboard</p>
+      <form id="loginForm">
+        <label for="loginEmail">Admin Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email" required>
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+        <button type="submit" class="login-btn" id="loginButton">Login to Dashboard</button>
+        <p id="loginMessage" role="alert"></p>
+      </form>
+      <a href="#home" class="back-link" data-view-link="site">← Back to Website</a>
+    </div>
+  </div>
+</section>
+
+<section id="dashboardView" class="view" aria-label="Admin dashboard">
+  <div class="dash-topbar">
+    <div>
+      <h2>Sharafat <span>Abbas</span></h2>
+      <p>Portfolio Administration Panel</p>
+    </div>
+    <div class="dash-actions">
+      <button class="dbtn gold" id="viewSiteBtn" type="button">View Live Site</button>
+      <button class="dbtn red" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </div>
+
+  <main class="dash-container">
+    <div class="dash-stats">
+      <div class="dstat"><p>Total Projects</p><h3 id="totalProjects">0</h3></div>
+      <div class="dstat"><p>Published</p><h3 id="publishedProjects">0</h3></div>
+      <div class="dstat"><p>Unpublished</p><h3 id="unpublishedProjects">0</h3></div>
+    </div>
+
+    <div class="dash-layout">
+      <section class="dpanel">
+        <h2 id="formHeading">Upload New <span>Project</span></h2>
+        <form id="uploadForm">
+          <div class="dform-grid">
+            <div class="dfield">
+              <label for="title">Project Title *</label>
+              <input type="text" id="title" placeholder="Enter project title" required>
+            </div>
+            <div class="dfield">
+              <label for="category">Category *</label>
+              <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="logo">Logo Design</option>
+                <option value="graphic">Graphic Design</option>
+                <option value="thumbnail">YouTube Thumbnail</option>
+                <option value="photo">Photo Editing</option>
+                <option value="tile">Tile Design</option>
+                <option value="document">Documents</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="dfield full">
+              <label for="description">Description</label>
+              <textarea id="description" placeholder="Write project description..."></textarea>
+            </div>
+            <div class="dfield full">
+              <label for="projectFile">Upload Image or PDF *</label>
+              <input type="file" id="projectFile" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf">
+              <small style="color:#71685b">Supported: JPG, PNG, WEBP, GIF and PDF. Leave empty when editing to keep the existing file.</small>
+            </div>
+            <div class="dfield full">
+              <label class="dcheckbox"><input type="checkbox" id="isPublished" checked> Publish on website</label>
+            </div>
+          </div>
+          <div class="dactions">
+            <button type="submit" class="dbtn gold" id="saveBtn">Upload Project</button>
+            <button type="button" class="dbtn ghost" id="cancelBtn" style="display:none">Cancel Edit</button>
+          </div>
+          <p id="dashMessage" role="status"></p>
+        </form>
+      </section>
+
+      <aside class="dpanel">
+        <h2>Live <span>Preview</span></h2>
+        <div class="preview-card">
+          <div class="preview-media" id="pvMedia">SA</div>
+          <div class="preview-body">
+            <h3 id="pvTitle">Your project title</h3>
+            <p id="pvCategory">Category will appear here</p>
+            <p id="pvDesc">Project description preview...</p>
+            <span class="pstatus on" id="pvStatus">Published</span>
+          </div>
+        </div>
+        <p class="live-note">Ye preview form bharte hi live update hota hai. Project publish karte hi website ki portfolio gallery bhi realtime update ho jati hai.</p>
+      </aside>
+    </div>
+
+    <section class="dpanel">
+      <h2>Manage Portfolio <span>Projects</span></h2>
+      <div id="dashLoading">Loading projects...</div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+  </main>
+</section>
+
+<script>
+
+/* =====================================================
+   SHARAFAT ABBAS | COMPLETE PORTFOLIO JAVASCRIPT
+   SUPABASE + CATEGORY GALLERY + IMAGE VIEWER
+===================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  "use strict";
+
+  /* ================================================
+     1. SUPABASE CONFIGURATION
+  ================================================= */
+
+  const SUPABASE_URL =
+    "https://qdhowqjuebbftgdbzjdj.supabase.co";
+
+  const SUPABASE_KEY =
+    "sb_publishable_6Gqd_7yUkkhmU7VqG9bqcQ_FbJNPpAs";
+
+  const TABLE = "projects";
+
+  if (!window.supabase) {
+    console.error("Supabase library not loaded!");
+    return;
+  }
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  /* ================================================
+     2. CATEGORY CONFIGURATION
+  ================================================= */
+
+  const categories = {
+    logo: "Logo Design",
+    graphic: "Graphic Design",
+    thumbnail: "YouTube Thumbnails",
+    photo: "Photo Editing",
+    tile: "Ceramic Tile Design"
+  };
+
+  let allProjects = [];
+  let activeImages = [];
+  let activeIndex = 0;
+  let previousFocus = null;
+
+  /* ================================================
+     3. ELEMENT SELECTORS
+  ================================================= */
+
+  const $ = (selector, parent = document) =>
+    parent.querySelector(selector);
+
+  const $$ = (selector, parent = document) =>
+    [...parent.querySelectorAll(selector)];
+
+  const portfolioGrid = $("#portfolioGrid");
+
+  const filterButtons = $$(".filter-btn");
+
+  const menuToggle = $("#menuToggle");
+  const navMenu = $("#navMenu");
+  const navbar = $(".navbar");
+
+  /* ================================================
+     4. CATEGORY NORMALIZATION
+  ================================================= */
+
+  function normalizeCategory(value) {
+
+    const category = String(value || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[_-]+/g, " ")
+      .replace(/\s+/g, " ");
+
+    const aliases = {
+      logo: "logo",
+      logos: "logo",
+      "logo design": "logo",
+      "logo designing": "logo",
+
+      graphic: "graphic",
+      graphics: "graphic",
+      "graphic design": "graphic",
+      "graphic designing": "graphic",
+
+      thumbnail: "thumbnail",
+      thumbnails: "thumbnail",
+      "youtube thumbnail": "thumbnail",
+      "youtube thumbnails": "thumbnail",
+
+      photo: "photo",
+      "photo editing": "photo",
+      "photo edit": "photo",
+
+      tile: "tile",
+      "tile design": "tile",
+      "ceramic tile": "tile",
+      "ceramic tile design": "tile",
+      "ceramic tile designing": "tile"
+    };
+
+    return aliases[category] || category;
+  }
+
+  /* ================================================
+     5. MOBILE NAVIGATION
+  ================================================= */
+
+  function closeMenu() {
+
+    if (!menuToggle || !navMenu) return;
+
+    navMenu.classList.remove("open", "active");
+    menuToggle.classList.remove("active");
+
+    menuToggle.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+  }
+
+  if (menuToggle && navMenu) {
+
+    menuToggle.addEventListener("click", () => {
+
+      const isOpen =
+        !navMenu.classList.contains("open");
+
+      navMenu.classList.toggle("open", isOpen);
+      navMenu.classList.toggle("active", isOpen);
+
+      menuToggle.classList.toggle("active", isOpen);
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+    });
+
+    $$("a", navMenu).forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+  }
+
+  /* ================================================
+     6. CURRENT YEAR
+  ================================================= */
+
+  const year = $("#currentYear");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  /* ================================================
+     7. NAVBAR SCROLL
+  ================================================= */
+
+  function updateNavbar() {
+
+    if (!navbar) return;
+
+    navbar.classList.toggle(
+      "scrolled",
+      window.scrollY > 40
+    );
+
+  }
+
+  window.addEventListener(
+    "scroll",
+    updateNavbar,
+    { passive: true }
+  );
+
+  updateNavbar();
+
+  /* ================================================
+     8. SCROLL REVEAL ANIMATIONS
+  ================================================= */
+
+  const revealElements = $$(".reveal");
+
+  if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+      entries => {
+
+        entries.forEach(entry => {
+
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("show");
+
+          revealObserver.unobserve(entry.target);
+
+        });
+
+      },
+      {
+        threshold: 0.08,
+        rootMargin: "0px 0px 40px 0px"
+      }
+    );
+
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
+  } else {
+
+    revealElements.forEach(element => {
+      element.classList.add("show");
+    });
+
+  }
+
+  /* ================================================
+     9. ACTIVE NAVIGATION
+  ================================================= */
+
+  const navLinks = $$(".nav-links a, .nav-menu a");
+  const sections = $$("section[id]");
+
+  if ("IntersectionObserver" in window) {
+
+    const sectionObserver = new IntersectionObserver(
+      entries => {
+
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              b.intersectionRatio - a.intersectionRatio
+          );
+
+        if (!visible.length) return;
+
+        const id = visible[0].target.id;
+
+        navLinks.forEach(link => {
+
+          const active =
+            link.getAttribute("href") === "#" + id;
+
+          link.classList.toggle("active", active);
+
+          if (active) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+
+        });
+
+      },
+      {
+        rootMargin: "-20% 0px -65% 0px",
+        threshold: [0, 0.2, 0.5, 1]
+      }
+    );
+
+    sections.forEach(section => {
+      sectionObserver.observe(section);
+    });
+
+  }
+
+  /* ================================================
+     10. PORTFOLIO FILTERS
+  ================================================= */
+
+  function filterPortfolio(filter = "all") {
+
+    if (!portfolioGrid) return;
+
+    filterButtons.forEach(button => {
+
+      const active =
+        button.dataset.filter === filter;
+
+      button.classList.toggle("active", active);
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+    });
+
+    $$(".portfolio-item", portfolioGrid).forEach(card => {
+
+      const category = normalizeCategory(
+        card.dataset.category
+      );
+
+      const visible =
+        filter === "all" || category === filter;
+
+      card.hidden = !visible;
+      card.classList.toggle("hide", !visible);
+
+    });
+
+  }
+
+  filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      filterPortfolio(
+        normalizeCategory(button.dataset.filter || "all")
+      );
+
+    });
+
+  });
+
+  /* ================================================
+     11. GALLERY HTML
+  ================================================= */
+
+  const galleryRoot = document.createElement("div");
+
+  galleryRoot.id = "portfolioGallery";
+
+  galleryRoot.className = "portfolio-gallery";
+
+  galleryRoot.setAttribute("aria-hidden", "true");
+
+  galleryRoot.innerHTML = `
+    <div class="gallery-panel"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="galleryHeading">
+
+      <header class="gallery-topbar">
+
+        <div>
+          <p class="gallery-kicker">SELECTED WORK</p>
+          <h2 id="galleryHeading">Portfolio Gallery</h2>
+          <p class="gallery-subtitle">
+            Explore creative projects
+          </p>
+        </div>
+
+        <button class="gallery-close"
+                type="button"
+                aria-label="Close gallery">
+          &times;
+        </button>
+
+      </header>
+
+      <div class="gallery-grid"></div>
+
+      <p class="gallery-empty" hidden>
+        No published images available in this category.
+      </p>
+
+    </div>
+
+    <div class="gallery-viewer" aria-hidden="true">
+
+      <button class="viewer-close"
+              type="button"
+              aria-label="Close image">
+        &times;
+      </button>
+
+      <button class="viewer-prev"
+              type="button"
+              aria-label="Previous image">
+        &#10094;
+      </button>
+
+      <figure class="viewer-figure">
+
+        <img class="viewer-image" src="" alt="">
+
+        <figcaption class="viewer-caption"></figcaption>
+
+      </figure>
+
+      <button class="viewer-next"
+              type="button"
+              aria-label="Next image">
+        &#10095;
+      </button>
+
+      <div class="viewer-count"></div>
+
+    </div>
+  `;
+
+  document.body.appendChild(galleryRoot);
+
+  const galleryGrid = $(".gallery-grid", galleryRoot);
+  const galleryHeading = $("#galleryHeading", galleryRoot);
+  const galleryEmpty = $(".gallery-empty", galleryRoot);
+
+  const viewer = $(".gallery-viewer", galleryRoot);
+  const viewerImage = $(".viewer-image", galleryRoot);
+  const viewerCaption = $(".viewer-caption", galleryRoot);
+  const viewerCount = $(".viewer-count", galleryRoot);
+
+  /* ================================================
+     12. OPEN GALLERY
+  ================================================= */
+
+  function openGallery(category) {
+
+    const normalized = normalizeCategory(category);
+
+    activeImages = allProjects
+      .filter(project =>
+        normalizeCategory(project.category) === normalized
+      )
+      .map(project => ({
+        src: project.file_url,
+        alt: project.title || categories[normalized],
+        caption: project.title || categories[normalized]
+      }));
+
+    previousFocus = document.activeElement;
+
+    galleryHeading.textContent =
+      categories[normalized] || "Portfolio Gallery";
+
+    galleryGrid.replaceChildren();
+
+    activeImages.forEach((image, index) => {
+
+      const tile = document.createElement("button");
+
+      tile.type = "button";
+      tile.className = "gallery-tile";
+
+      const img = document.createElement("img");
+
+      img.src = image.src;
+      img.alt = image.alt;
+      img.loading = "lazy";
+
+      const caption = document.createElement("span");
+
+      caption.textContent = image.caption;
+
+      tile.append(img, caption);
+
+      tile.addEventListener("click", () => {
+        showViewer(index);
+      });
+
+      galleryGrid.appendChild(tile);
+
+    });
+
+    galleryEmpty.hidden = activeImages.length > 0;
+
+    galleryRoot.classList.add("is-open");
+
+    galleryRoot.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("gallery-open");
+    document.body.style.overflow = "hidden";
+
+    $(".gallery-close", galleryRoot).focus();
+
+  }
+
+  /* ================================================
+     13. CLOSE GALLERY
+  ================================================= */
+
+  function closeGallery() {
+
+    galleryRoot.classList.remove("is-open");
+
+    galleryRoot.setAttribute("aria-hidden", "true");
+
+    hideViewer();
+
+    document.body.classList.remove("gallery-open");
+
+    document.body.style.overflow = "";
+
+    if (previousFocus && previousFocus.focus) {
+      previousFocus.focus();
+    }
+
+  }
+
+  $(".gallery-close", galleryRoot).addEventListener(
+    "click",
+    closeGallery
+  );
+
+  /* ================================================
+     14. IMAGE VIEWER
+  ================================================= */
+
+  function showViewer(index) {
+
+    if (!activeImages.length) return;
+
+    activeIndex =
+      (index + activeImages.length) % activeImages.length;
+
+    const image = activeImages[activeIndex];
+
+    viewerImage.src = image.src;
+    viewerImage.alt = image.alt;
+
+    viewerCaption.textContent = image.caption;
+
+    viewerCount.textContent =
+      `${activeIndex + 1} / ${activeImages.length}`;
+
+    viewer.classList.add("is-open");
+
+    viewer.setAttribute("aria-hidden", "false");
+
+  }
+
+  function hideViewer() {
+
+    viewer.classList.remove("is-open");
+
+    viewer.setAttribute("aria-hidden", "true");
+
+    viewerImage.removeAttribute("src");
+
+  }
+
+  function moveViewer(step) {
+
+    if (activeImages.length <= 1) return;
+
+    showViewer(activeIndex + step);
+
+  }
+
+  $(".viewer-close", galleryRoot).addEventListener(
+    "click",
+    hideViewer
+  );
+
+  $(".viewer-prev", galleryRoot).addEventListener(
+    "click",
+    () => moveViewer(-1)
+  );
+
+  $(".viewer-next", galleryRoot).addEventListener(
+    "click",
+    () => moveViewer(1)
+  );
+
+  /* ================================================
+     15. KEYBOARD CONTROLS
+  ================================================= */
+
+  document.addEventListener("keydown", event => {
+
+    if (!galleryRoot.classList.contains("is-open")) return;
+
+    if (event.key === "Escape") {
+
+      if (viewer.classList.contains("is-open")) {
+        hideViewer();
+      } else {
+        closeGallery();
+      }
+
+    }
+
+    if (viewer.classList.contains("is-open")) {
+
+      if (event.key === "ArrowRight") {
+        moveViewer(1);
+      }
+
+      if (event.key === "ArrowLeft") {
+        moveViewer(-1);
+      }
+
+    }
+
+  });
+
+  /* ================================================
+     16. MOBILE IMAGE SWIPE
+  ================================================= */
+
+  let touchStartX = 0;
+
+  viewer.addEventListener("touchstart", event => {
+
+    touchStartX = event.changedTouches[0].screenX;
+
+  }, { passive: true });
+
+  viewer.addEventListener("touchend", event => {
+
+    const difference =
+      event.changedTouches[0].screenX - touchStartX;
+
+    if (Math.abs(difference) > 50) {
+      moveViewer(difference < 0 ? 1 : -1);
+    }
+
+  }, { passive: true });
+
+  /* ================================================
+     17. PORTFOLIO CATEGORY CARDS
+  ================================================= */
+
+  function renderPortfolio() {
+
+    if (!portfolioGrid) {
+      console.error("#portfolioGrid missing from HTML!");
+      return;
+    }
+
+    portfolioGrid.replaceChildren();
+
+    Object.entries(categories).forEach(([category, title]) => {
+
+      const projects = allProjects.filter(project =>
+        normalizeCategory(project.category) === category
+      );
+
+      const firstProject = projects[0];
+
+      const card = document.createElement("article");
+
+      card.className = "portfolio-item";
+      card.dataset.category = category;
+
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+
+      card.setAttribute(
+        "aria-label",
+        `Open ${title} gallery`
+      );
+
+      const placeholder = document.createElement("div");
+
+      placeholder.className = "portfolio-placeholder";
+
+      if (firstProject) {
+
+        const img = document.createElement("img");
+
+        img.src = firstProject.file_url;
+        img.alt = firstProject.title || title;
+        img.loading = "lazy";
+
+        img.addEventListener("error", () => {
+          console.error("Image failed:", img.src);
+        });
+
+        placeholder.appendChild(img);
+
+      } else {
+
+        const initial = document.createElement("span");
+
+        initial.textContent = category[0].toUpperCase();
+
+        placeholder.appendChild(initial);
+
+      }
+
+      const info = document.createElement("div");
+
+      info.className = "portfolio-info";
+
+      const heading = document.createElement("h3");
+
+      heading.textContent = title;
+
+      const subtitle = document.createElement("p");
+
+      subtitle.textContent =
+        `${projects.length} Projects`;
+
+      info.append(heading, subtitle);
+
+      card.append(placeholder, info);
+
+      function openCard(event) {
+
+        if (event.type === "keydown") {
+
+          if (
+            event.key !== "Enter" &&
+            event.key !== " "
+          ) return;
+
+          event.preventDefault();
+
+        }
+
+        openGallery(category);
+
+      }
+
+      card.addEventListener("click", openCard);
+      card.addEventListener("keydown", openCard);
+
+      portfolioGrid.appendChild(card);
+
+    });
+
+    const currentFilter =
+      $(".filter-btn.active")?.dataset.filter || "all";
+
+    filterPortfolio(normalizeCategory(currentFilter));
+
+  }
+
+  /* ================================================
+     18. LOAD PROJECTS FROM SUPABASE
+  ================================================= */
+
+  async function loadPortfolio() {
+
+    if (!portfolioGrid) {
+      console.error("HTML ID #portfolioGrid missing!");
+      return;
+    }
+
+    portfolioGrid.innerHTML = `
+      <p class="gallery-empty">
+        Loading portfolio projects...
+      </p>
+    `;
+
+    try {
+
+      const { data, error } = await db
+        .from(TABLE)
+        .select("*")
+        .eq("is_published", true)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      allProjects = (data || []).filter(project => {
+
+        return (
+          project.file_url &&
+          typeof project.file_url === "string" &&
+          project.file_url.trim() !== "" &&
+          project.media_type === "image"
+        );
+
+      });
+
+      console.log("SUPABASE DATA:", data);
+
+      console.log(
+        "PUBLISHED IMAGE PROJECTS:",
+        allProjects.length
+      );
+
+      renderPortfolio();
+
+    } catch (error) {
+
+      console.error("SUPABASE PORTFOLIO ERROR:", error);
+
+      portfolioGrid.innerHTML = `
+        <p class="gallery-empty">
+          Portfolio loading failed.
+          Check browser console and Supabase permissions.
+        </p>
+      `;
+
+    }
+
+  }
+
+  /* ================================================
+     19. WHATSAPP CONTACT FORM
+  ================================================= */
+
+  const projectForm = $("#projectForm");
+
+  if (projectForm) {
+
+    projectForm.addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      if (!projectForm.reportValidity()) return;
+
+      const getValue = selector =>
+        $(selector, projectForm)?.value.trim() || "";
+
+      const name = getValue("#clientName");
+      const service = getValue("#serviceType");
+      const details = getValue("#projectDetails");
+      const budget =
+        getValue("#budget") || "Not specified";
+
+      const deadline =
+        getValue("#deadline") || "Not specified";
+
+      const message = `
+Hello Sharafat Abbas!
+
+Name: ${name}
+Service: ${service}
+Details: ${details}
+Budget: ${budget}
+Deadline: ${deadline}
+`;
+
+      const whatsappURL =
+        "https://wa.me/923484228802?text=" +
+        encodeURIComponent(message);
+
+      window.open(
+        whatsappURL,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+    });
+
+  }
+
+  /* ================================================
+     20. HERO IMAGE ANIMATION
+  ================================================= */
+
+  const heroImage = $(".hero-image");
+
+  if (
+    heroImage &&
+    window.matchMedia("(pointer:fine)").matches &&
+    !window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) {
+
+    heroImage.addEventListener("mousemove", event => {
+
+      const rect = heroImage.getBoundingClientRect();
+
+      const x =
+        (event.clientX - rect.left) / rect.width - 0.5;
+
+      const y =
+        (event.clientY - rect.top) / rect.height - 0.5;
+
+      heroImage.style.transform =
+        `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+
+    });
+
+    heroImage.addEventListener("mouseleave", () => {
+
+      heroImage.style.transform = "";
+
+    });
+
+  }
+
+  /* ================================================
+     21. SUPABASE REALTIME
+  ================================================= */
+
+  let refreshTimer;
+
+  db.channel("portfolio-live-updates")
+
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: TABLE
+      },
+      () => {
+
+        clearTimeout(refreshTimer);
+
+        refreshTimer = setTimeout(() => {
+          loadPortfolio();
+        }, 700);
+
+      }
+    )
+
+    .subscribe();
+
+  loadPortfolio();
+
+});
+
+</script>
+<script>
+/* ===== Smooth scroll + hero tilt (from script.js) ===== */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      if (link.hasAttribute("data-view-link")) return;
+      const selector = link.getAttribute("href");
+      if (!selector || selector === "#") return;
+      const target = document.querySelector(selector);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      history.replaceState(null, "", selector);
+    });
+  });
+  const heroVisual = document.querySelector(".hero-visual");
+  if (heroVisual && window.matchMedia("(pointer:fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroVisual.addEventListener("mousemove", event => {
+      const rect = heroVisual.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      heroVisual.style.transform = `perspective(800px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+    });
+    heroVisual.addEventListener("mouseleave", () => { heroVisual.style.transform = ""; });
+  }
+});
+
+</script>
+<script>
+/* ===== Admin Login + Dashboard + Live Preview ===== */
+document.addEventListener("DOMContentLoaded", () => {
+  "use strict";
+  const SUPABASE_URL = "https://qdhowqjuebbftgdbzjdj.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_6Gqd_7yUkkhmU7VqG9bqcQ_FbJNPpAs";
+  const BUCKET = "portfolio-assets";
+  if (!window.supabase) { console.error("Supabase library not loaded!"); return; }
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const $ = (s, r = document) => r.querySelector(s);
+
+  const views = { site: $("#siteView"), login: $("#loginView"), dashboard: $("#dashboardView") };
+  let isAdminUser = false;
+
+  function showView(name) {
+    Object.entries(views).forEach(([key, el]) => { if (el) el.classList.toggle("active", key === name); });
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (name === "login") history.replaceState(null, "", "#login");
+    if (name === "dashboard") history.replaceState(null, "", "#dashboard");
+    if (name === "site" && (location.hash === "#login" || location.hash === "#dashboard")) history.replaceState(null, "", "#home");
+  }
+
+  document.querySelectorAll("[data-view-link]").forEach(link => {
+    link.addEventListener("click", async (event) => {
+      event.preventDefault();
+      const target = link.dataset.viewLink;
+      if (target === "site") { showView("site"); return; }
+      if (target === "login") {
+        if (isAdminUser) { showView("dashboard"); await loadProjects(); }
+        else showView("login");
+      }
+    });
+  });
+
+  async function verifyAdmin() {
+    const { data, error } = await db.auth.getSession();
+    if (error || !data.session) { isAdminUser = false; return false; }
+    const { data: isAdmin, error: adminError } = await db.rpc("is_portfolio_admin");
+    if (adminError || isAdmin !== true) { await db.auth.signOut(); isAdminUser = false; return false; }
+    isAdminUser = true;
+    return true;
+  }
+
+  /* ----- Login ----- */
+  const loginForm = $("#loginForm");
+  const loginMessage = $("#loginMessage");
+  const loginButton = $("#loginButton");
+  if (loginForm) {
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      loginButton.disabled = true;
+      loginButton.textContent = "Please wait...";
+      loginMessage.textContent = "";
+      const email = $("#loginEmail").value.trim();
+      const password = $("#loginPassword").value;
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        loginMessage.textContent = error.message;
+        loginButton.disabled = false;
+        loginButton.textContent = "Login to Dashboard";
+        return;
+      }
+      const ok = await verifyAdmin();
+      loginButton.disabled = false;
+      loginButton.textContent = "Login to Dashboard";
+      if (!ok) { loginMessage.textContent = "Access denied. This account is not an approved admin."; return; }
+      showView("dashboard");
+      await loadProjects();
+    });
+  }
+
+  /* ----- Dashboard elements ----- */
+  const form = $("#uploadForm");
+  const fileInput = $("#projectFile");
+  const message = $("#dashMessage");
+  const saveBtn = $("#saveBtn");
+  const cancelBtn = $("#cancelBtn");
+  const grid = $("#projectsGrid");
+  const loading = $("#dashLoading");
+  let editingId = null;
+  let projects = [];
+  let previewObjectUrl = null;
+
+  function showMessage(text, type = "success") {
+    message.textContent = text;
+    message.className = type === "error" ? "error-text" : "success-text";
+  }
+
+  /* ----- Live Preview ----- */
+  const categoryLabels = { logo: "Logo Design", graphic: "Graphic Design", thumbnail: "YouTube Thumbnail", photo: "Photo Editing", tile: "Tile Design", document: "Documents", other: "Other" };
+  function updatePreview(existingUrl) {
+    const title = $("#title").value.trim();
+    const category = $("#category").value;
+    const description = $("#description").value.trim();
+    const published = $("#isPublished").checked;
+    $("#pvTitle").textContent = title || "Your project title";
+    $("#pvCategory").textContent = category ? ("Category: " + (categoryLabels[category] || category)) : "Category will appear here";
+    $("#pvDesc").textContent = description || "Project description preview...";
+    const status = $("#pvStatus");
+    status.textContent = published ? "Published" : "Unpublished";
+    status.className = "pstatus " + (published ? "on" : "off");
+    const media = $("#pvMedia");
+    const file = fileInput.files && fileInput.files[0];
+    if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = null; }
+    media.replaceChildren();
+    if (file && file.type.startsWith("image/")) {
+      previewObjectUrl = URL.createObjectURL(file);
+      const img = document.createElement("img");
+      img.src = previewObjectUrl; img.alt = title || "Project preview";
+      media.appendChild(img);
+    } else if (file) {
+      media.textContent = file.type === "application/pdf" ? "PDF" : "FILE";
+    } else if (existingUrl) {
+      const img = document.createElement("img");
+      img.src = existingUrl; img.alt = title || "Project preview";
+      media.appendChild(img);
+    } else {
+      media.textContent = "SA";
+    }
+  }
+  ["title", "category", "description", "isPublished", "projectFile"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("input", () => updatePreview()); el.addEventListener("change", () => updatePreview()); }
+  });
+
+  /* ----- Load / render ----- */
+  async function loadProjects() {
+    if (!grid) return;
+    loading.style.display = "block";
+    grid.innerHTML = "";
+    const { data, error } = await db.from("projects").select("*").order("created_at", { ascending: false });
+    loading.style.display = "none";
+    if (error) { grid.textContent = "Error loading projects: " + error.message; return; }
+    projects = data || [];
+    updateStats();
+    renderProjects();
+  }
+  function updateStats() {
+    $("#totalProjects").textContent = projects.length;
+    $("#publishedProjects").textContent = projects.filter(p => p.is_published).length;
+    $("#unpublishedProjects").textContent = projects.filter(p => !p.is_published).length;
+  }
+  function renderProjects() {
+    grid.innerHTML = "";
+    if (!projects.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty"; empty.textContent = "No projects uploaded yet.";
+      grid.appendChild(empty); return;
+    }
+    projects.forEach(project => {
+      const card = document.createElement("article");
+      card.className = "project-card";
+      if (project.media_type === "image" && project.file_url) {
+        const img = document.createElement("img");
+        img.src = project.file_url; img.alt = project.title; img.loading = "lazy";
+        card.appendChild(img);
+      } else {
+        const preview = document.createElement("div");
+        preview.className = "file-preview";
+        preview.textContent = project.media_type === "pdf" ? "PDF" : "FILE";
+        card.appendChild(preview);
+      }
+      const info = document.createElement("div"); info.className = "project-info";
+      const title = document.createElement("h3"); title.textContent = project.title;
+      const category = document.createElement("p"); category.textContent = "Category: " + project.category;
+      const description = document.createElement("p"); description.textContent = project.description || "No description";
+      const status = document.createElement("span");
+      status.className = "status " + (project.is_published ? "published" : "unpublished");
+      status.textContent = project.is_published ? "Published" : "Unpublished";
+      const actions = document.createElement("div"); actions.className = "card-actions";
+      const editBtn = document.createElement("button"); editBtn.className = "dbtn ghost"; editBtn.textContent = "Edit";
+      editBtn.addEventListener("click", () => editProject(project.id));
+      const toggleBtn = document.createElement("button"); toggleBtn.className = "dbtn ghost";
+      toggleBtn.textContent = project.is_published ? "Unpublish" : "Publish";
+      toggleBtn.addEventListener("click", () => togglePublish(project));
+      const deleteBtn = document.createElement("button"); deleteBtn.className = "dbtn red"; deleteBtn.textContent = "Delete";
+      deleteBtn.addEventListener("click", () => deleteProject(project));
+      actions.append(editBtn, toggleBtn, deleteBtn);
+      info.append(title, category, description, status, actions);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ----- Upload / update ----- */
+  async function uploadFile(file) {
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif", "application/pdf"];
+    if (!allowedTypes.includes(file.type)) throw new Error("Unsupported file type.");
+    if (file.size > 10 * 1024 * 1024) throw new Error("File size must be under 10 MB.");
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const path = "projects/" + crypto.randomUUID() + "-" + safeName;
+    const { error } = await db.storage.from(BUCKET).upload(path, file, { upsert: false, contentType: file.type });
+    if (error) throw error;
+    const { data } = db.storage.from(BUCKET).getPublicUrl(path);
+    return { url: data.publicUrl, path, type: file.type === "application/pdf" ? "pdf" : "image" };
+  }
+
+  if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      saveBtn.disabled = true; saveBtn.textContent = "Please wait..."; showMessage("");
+      let uploadedPath = null;
+      try {
+        const title = $("#title").value.trim();
+        const category = $("#category").value;
+        const description = $("#description").value.trim();
+        const isPublished = $("#isPublished").checked;
+        const file = fileInput.files[0];
+        if (!editingId && !file) throw new Error("Please select an image or PDF.");
+        const payload = { title, category, description, is_published: isPublished };
+        if (file) {
+          const uploaded = await uploadFile(file);
+          uploadedPath = uploaded.path;
+          payload.file_url = uploaded.url;
+          payload.storage_path = uploaded.path;
+          payload.media_type = uploaded.type;
+        }
+        let result;
+        if (editingId) result = await db.from("projects").update(payload).eq("id", editingId).select();
+        else result = await db.from("projects").insert(payload).select();
+        if (result.error) {
+          if (uploadedPath) await db.storage.from(BUCKET).remove([uploadedPath]);
+          throw result.error;
+        }
+        if (editingId && file) {
+          const previous = projects.find(p => p.id === editingId);
+          if (previous && previous.storage_path) {
+            const { error: removeError } = await db.storage.from(BUCKET).remove([previous.storage_path]);
+            if (removeError) console.warn("Old file cleanup failed:", removeError.message);
+          }
+        }
+        showMessage(editingId ? "Project updated successfully!" : "Project uploaded successfully!");
+        resetForm();
+        await loadProjects();
+      } catch (error) {
+        showMessage(error.message || "Something went wrong.", "error");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = editingId ? "Update Project" : "Upload Project";
+      }
+    });
+  }
+
+  function editProject(id) {
+    const project = projects.find(p => p.id === id);
+    if (!project) return;
+    editingId = id;
+    $("#title").value = project.title;
+    $("#category").value = project.category;
+    $("#description").value = project.description || "";
+    $("#isPublished").checked = project.is_published;
+    fileInput.value = "";
+    $("#formHeading").innerHTML = "Edit <span>Project</span>";
+    saveBtn.textContent = "Update Project";
+    cancelBtn.style.display = "inline-block";
+    showMessage("Editing: " + project.title);
+    updatePreview(project.media_type === "image" ? project.file_url : null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function resetForm() {
+    editingId = null;
+    form.reset();
+    $("#isPublished").checked = true;
+    $("#formHeading").innerHTML = "Upload New <span>Project</span>";
+    saveBtn.textContent = "Upload Project";
+    cancelBtn.style.display = "none";
+    updatePreview();
+  }
+  if (cancelBtn) cancelBtn.addEventListener("click", () => { resetForm(); showMessage("Edit cancelled."); });
+
+  async function togglePublish(project) {
+    const { error } = await db.from("projects").update({ is_published: !project.is_published }).eq("id", project.id);
+    if (error) { alert(error.message); return; }
+    await loadProjects();
+  }
+  async function deleteProject(project) {
+    if (!confirm("Are you sure you want to delete: " + project.title + "?")) return;
+    try {
+      const { error } = await db.from("projects").delete().eq("id", project.id);
+      if (error) throw error;
+      if (project.storage_path) {
+        const { error: storageError } = await db.storage.from(BUCKET).remove([project.storage_path]);
+        if (storageError) alert("Project deleted, but file cleanup failed: " + storageError.message);
+      }
+      await loadProjects();
+    } catch (error) { alert("Delete failed: " + error.message); }
+  }
+
+  const logoutBtn = $("#logoutBtn");
+  if (logoutBtn) logoutBtn.addEventListener("click", async () => {
+    const { error } = await db.auth.signOut();
+    if (error) { alert(error.message); return; }
+    isAdminUser = false;
+    showView("site");
+  });
+  const viewSiteBtn = $("#viewSiteBtn");
+  if (viewSiteBtn) viewSiteBtn.addEventListener("click", () => {
+    showView("site");
+    const target = document.getElementById("portfolio");
+    if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 50);
+  });
+
+  /* ----- Init ----- */
+  (async () => {
+    updatePreview();
+    const ok = await verifyAdmin();
+    if (location.hash === "#dashboard" || location.hash === "#login") {
+      if (ok) { showView("dashboard"); await loadProjects(); }
+      else showView("login");
+    }
+  })();
+});
+
+</script>
 </body>
 </html>
