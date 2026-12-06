@@ -1,0 +1,1007 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Sharafat Abbas</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111318;
+  color: #fff;
+  min-height: 100vh;
+}
+
+:root {
+  --gold: #d5ad65;
+  --panel: #1d2028;
+  --muted: #a5a5a5;
+}
+
+header {
+  background: #1b1d23;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #39342b;
+  gap: 15px;
+}
+
+header h2 {
+  color: var(--gold);
+  font-size: 21px;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 16px;
+  font-weight: bold;
+  transition: .25s;
+}
+
+.logout {
+  background: #a83d3d;
+  color: white;
+}
+
+.logout:hover {
+  background: #d34c4c;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background: var(--panel);
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+.stat h3 {
+  color: var(--gold);
+  font-size: 28px;
+  margin-top: 10px;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.panel h2 {
+  color: var(--gold);
+  margin-bottom: 22px;
+  font-size: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  color: #ddd;
+  font-size: 13px;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: #12141a;
+  border: 1px solid #41434b;
+  border-radius: 7px;
+  color: white;
+  padding: 13px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+input[type="file"] {
+  border-style: dashed;
+  padding: 16px;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--gold);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.primary {
+  background: var(--gold);
+  color: #171717;
+  padding: 14px 25px;
+}
+
+.primary:hover {
+  background: #f0c779;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: #444957;
+  color: white;
+}
+
+.danger {
+  background: #a83d3d;
+  color: white;
+}
+
+.cancel {
+  background: #555;
+  color: white;
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.success-text { color: #65d69a; }
+.error-text { color: #ff7777; }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  background: #15171d;
+  border: 1px solid #393939;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.project-card img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  background: #252525;
+}
+
+.file-preview {
+  height: 175px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #292b32;
+  color: var(--gold);
+  font-size: 40px;
+}
+
+.project-info {
+  padding: 15px;
+}
+
+.project-info h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin: 5px 0 12px;
+}
+
+.published {
+  background: #174b32;
+  color: #80e6a9;
+}
+
+.unpublished {
+  background: #533c1c;
+  color: #f2c47d;
+}
+
+.card-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.card-actions button {
+  font-size: 11px;
+  padding: 9px 10px;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 35px;
+  grid-column: 1 / -1;
+}
+
+#loading {
+  text-align: center;
+  color: var(--gold);
+  padding: 25px;
+}
+
+@media(max-width:650px) {
+  header {
+    padding: 16px;
+  }
+
+  header h2 {
+    font-size: 17px;
+  }
+
+  .container {
+    padding: 20px 12px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h2>Sharafat Abbas</h2>
+    <p>Portfolio Administration Panel</p>
+  </div>
+
+  <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main class="container">
+
+  <!-- STATISTICS -->
+  <div class="stats">
+    <div class="stat">
+      <p>Total Projects</p>
+      <h3 id="totalProjects">0</h3>
+    </div>
+
+    <div class="stat">
+      <p>Published</p>
+      <h3 id="publishedProjects">0</h3>
+    </div>
+
+    <div class="stat">
+      <p>Unpublished</p>
+      <h3 id="unpublishedProjects">0</h3>
+    </div>
+  </div>
+
+  <!-- UPLOAD FORM -->
+  <section class="panel">
+
+    <h2 id="formHeading">Upload New Project</h2>
+
+    <form id="uploadForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Project Title *</label>
+          <input
+            type="text"
+            id="title"
+            placeholder="Enter project title"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label>Category *</label>
+          <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="logo">Logo Design</option>
+            <option value="graphic">Graphic Design</option>
+            <option value="thumbnail">YouTube Thumbnail</option>
+            <option value="photo">Photo Editing</option>
+            <option value="tile">Tile Design</option>
+            <option value="document">Documents</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>Description</label>
+          <textarea
+            id="description"
+            placeholder="Write project description..."
+          ></textarea>
+        </div>
+
+        <div class="field full">
+          <label>Upload Image or PDF *</label>
+          <input
+            type="file"
+            id="projectFile"
+            accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"
+          >
+          <small style="color:#aaa">
+            Supported: JPG, PNG, WEBP, GIF and PDF.
+            Leave empty when editing to keep the existing file.
+          </small>
+        </div>
+
+        <div class="field full">
+          <label class="checkbox">
+            <input type="checkbox" id="isPublished" checked>
+            Publish on website
+          </label>
+        </div>
+
+      </div>
+
+      <div class="actions">
+
+        <button type="submit" class="primary" id="saveBtn">
+          Upload Project
+        </button>
+
+        <button type="button" class="cancel" id="cancelBtn">
+          Cancel Edit
+        </button>
+
+      </div>
+
+      <p id="message" role="status"></p>
+
+    </form>
+
+  </section>
+
+  <!-- PROJECT MANAGEMENT -->
+  <section class="panel">
+
+    <h2>Manage Portfolio Projects</h2>
+
+    <div id="loading">Loading projects...</div>
+
+    <div class="projects-grid" id="projectsGrid"></div>
+
+  </section>
+
+</main>
+
+<script>
+/* =====================================
+   SUPABASE CONNECTION
+===================================== */
+
+const SUPABASE_URL =
+  "https://qdhowqjuebbftgdbzjdj.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_6Gqd_7yUkkhmU7VqG9bqcQ_FbJNPpAs";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const BUCKET = "portfolio-assets";
+
+let editingId = null;
+let projects = [];
+let currentSession = null;
+
+
+/* =====================================
+   ELEMENTS
+===================================== */
+
+const form = document.getElementById("uploadForm");
+const fileInput = document.getElementById("projectFile");
+const message = document.getElementById("message");
+const saveBtn = document.getElementById("saveBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const grid = document.getElementById("projectsGrid");
+const loading = document.getElementById("loading");
+
+
+/* =====================================
+   MESSAGE
+===================================== */
+
+function showMessage(text, type = "success") {
+  message.textContent = text;
+  message.className =
+    type === "error" ? "error-text" : "success-text";
+}
+
+
+/* =====================================
+   ADMIN AUTHENTICATION
+===================================== */
+
+async function checkAdmin() {
+
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace("admin-login.html");
+    return false;
+  }
+
+  currentSession = data.session;
+
+  const { data: isAdmin, error: adminError } =
+    await db.rpc("is_portfolio_admin");
+
+  if (adminError || isAdmin !== true) {
+    await db.auth.signOut();
+    alert("Access denied. Admin account required.");
+    window.location.replace("admin-login.html");
+    return false;
+  }
+
+  return true;
+}
+
+
+/* =====================================
+   LOAD PROJECTS
+===================================== */
+
+async function loadProjects() {
+
+  loading.style.display = "block";
+  grid.innerHTML = "";
+
+  const { data, error } = await db
+    .from("projects")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  loading.style.display = "none";
+
+  if (error) {
+    grid.textContent = "Error loading projects: " + error.message;
+    return;
+  }
+
+  projects = data || [];
+
+  updateStats();
+  renderProjects();
+}
+
+
+/* =====================================
+   UPDATE STATISTICS
+===================================== */
+
+function updateStats() {
+
+  document.getElementById("totalProjects").textContent =
+    projects.length;
+
+  document.getElementById("publishedProjects").textContent =
+    projects.filter(p => p.is_published).length;
+
+  document.getElementById("unpublishedProjects").textContent =
+    projects.filter(p => !p.is_published).length;
+}
+
+
+/* =====================================
+   RENDER PROJECTS
+===================================== */
+
+function renderProjects() {
+
+  grid.innerHTML = "";
+
+  if (!projects.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "No projects uploaded yet.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  projects.forEach(project => {
+
+    const card = document.createElement("article");
+    card.className = "project-card";
+
+    if (project.media_type === "image" && project.file_url) {
+
+      const img = document.createElement("img");
+      img.src = project.file_url;
+      img.alt = project.title;
+      img.loading = "lazy";
+      card.appendChild(img);
+
+    } else {
+
+      const preview = document.createElement("div");
+      preview.className = "file-preview";
+      preview.textContent =
+        project.media_type === "pdf" ? "PDF" : "FILE";
+
+      card.appendChild(preview);
+    }
+
+    const info = document.createElement("div");
+    info.className = "project-info";
+
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+
+    const category = document.createElement("p");
+    category.textContent = "Category: " + project.category;
+
+    const description = document.createElement("p");
+    description.textContent = project.description || "No description";
+
+    const status = document.createElement("span");
+    status.className = "status " +
+      (project.is_published ? "published" : "unpublished");
+
+    status.textContent =
+      project.is_published ? "Published" : "Unpublished";
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const editBtn = document.createElement("button");
+    editBtn.className = "secondary";
+    editBtn.textContent = "Edit";
+    editBtn.addEventListener("click", () => editProject(project.id));
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.className = "secondary";
+    toggleBtn.textContent =
+      project.is_published ? "Unpublish" : "Publish";
+
+    toggleBtn.addEventListener("click", () => togglePublish(project));
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "danger";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => deleteProject(project));
+
+    actions.append(editBtn, toggleBtn, deleteBtn);
+
+    info.append(
+      title,
+      category,
+      description,
+      status,
+      actions
+    );
+
+    card.appendChild(info);
+    grid.appendChild(card);
+  });
+}
+
+
+/* =====================================
+   UPLOAD FILE TO STORAGE
+===================================== */
+
+async function uploadFile(file) {
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "application/pdf"
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error("Unsupported file type.");
+  }
+
+  const maxSize = 10 * 1024 * 1024;
+
+  if (file.size > maxSize) {
+    throw new Error("File size must be under 10 MB.");
+  }
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+  const path =
+    "projects/" + crypto.randomUUID() + "-" + safeName;
+
+  const { error } = await db.storage
+    .from(BUCKET)
+    .upload(path, file, {
+      upsert: false,
+      contentType: file.type
+    });
+
+  if (error) throw error;
+
+  const { data } = db.storage
+    .from(BUCKET)
+    .getPublicUrl(path);
+
+  return {
+    url: data.publicUrl,
+    path: path,
+    type: file.type === "application/pdf" ? "pdf" : "image"
+  };
+}
+
+
+/* =====================================
+   UPLOAD / UPDATE PROJECT
+===================================== */
+
+form.addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  saveBtn.disabled = true;
+  saveBtn.textContent = "Please wait...";
+  showMessage("");
+
+  let uploadedPath = null;
+
+  try {
+
+    const title =
+      document.getElementById("title").value.trim();
+
+    const category =
+      document.getElementById("category").value;
+
+    const description =
+      document.getElementById("description").value.trim();
+
+    const isPublished =
+      document.getElementById("isPublished").checked;
+
+    const file = fileInput.files[0];
+
+    if (!editingId && !file) {
+      throw new Error("Please select an image or PDF.");
+    }
+
+    const payload = {
+      title,
+      category,
+      description,
+      is_published: isPublished
+    };
+
+    if (file) {
+
+      const uploaded = await uploadFile(file);
+
+      uploadedPath = uploaded.path;
+
+      payload.file_url = uploaded.url;
+      payload.storage_path = uploaded.path;
+      payload.media_type = uploaded.type;
+    }
+
+    let result;
+
+    if (editingId) {
+
+      result = await db
+        .from("projects")
+        .update(payload)
+        .eq("id", editingId)
+        .select();
+
+    } else {
+
+      result = await db
+        .from("projects")
+        .insert(payload)
+        .select();
+    }
+
+    if (result.error) {
+
+      if (uploadedPath) {
+        await db.storage.from(BUCKET).remove([uploadedPath]);
+      }
+
+      throw result.error;
+    }
+
+    // Remove previous file after successful replacement
+    if (editingId && file) {
+
+      const previous = projects.find(p => p.id === editingId);
+
+      if (previous && previous.storage_path) {
+        const { error: removeError } = await db.storage
+          .from(BUCKET)
+          .remove([previous.storage_path]);
+
+        if (removeError) {
+          console.warn("Old file cleanup failed:", removeError.message);
+        }
+      }
+    }
+
+    showMessage(
+      editingId
+        ? "Project updated successfully!"
+        : "Project uploaded successfully!"
+    );
+
+    resetForm();
+    await loadProjects();
+
+  } catch (error) {
+
+    showMessage(error.message || "Something went wrong.", "error");
+
+  } finally {
+
+    saveBtn.disabled = false;
+    saveBtn.textContent =
+      editingId ? "Update Project" : "Upload Project";
+  }
+});
+
+
+/* =====================================
+   EDIT PROJECT
+===================================== */
+
+function editProject(id) {
+
+  const project = projects.find(p => p.id === id);
+
+  if (!project) return;
+
+  editingId = id;
+
+  document.getElementById("title").value = project.title;
+  document.getElementById("category").value = project.category;
+  document.getElementById("description").value =
+    project.description || "";
+
+  document.getElementById("isPublished").checked =
+    project.is_published;
+
+  fileInput.value = "";
+  fileInput.required = false;
+
+  document.getElementById("formHeading").textContent =
+    "Edit Project";
+
+  saveBtn.textContent = "Update Project";
+  cancelBtn.style.display = "inline-block";
+
+  showMessage("Editing: " + project.title);
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+
+/* =====================================
+   CANCEL EDIT
+===================================== */
+
+function resetForm() {
+
+  editingId = null;
+  form.reset();
+
+  fileInput.required = false;
+  document.getElementById("isPublished").checked = true;
+
+  document.getElementById("formHeading").textContent =
+    "Upload New Project";
+
+  saveBtn.textContent = "Upload Project";
+  cancelBtn.style.display = "none";
+}
+
+cancelBtn.addEventListener("click", () => {
+  resetForm();
+  showMessage("Edit cancelled.");
+});
+
+
+/* =====================================
+   PUBLISH / UNPUBLISH
+===================================== */
+
+async function togglePublish(project) {
+
+  const { error } = await db
+    .from("projects")
+    .update({
+      is_published: !project.is_published
+    })
+    .eq("id", project.id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadProjects();
+}
+
+
+/* =====================================
+   DELETE PROJECT
+===================================== */
+
+async function deleteProject(project) {
+
+  const confirmDelete = confirm(
+    "Are you sure you want to delete: " + project.title + "?"
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+
+    const { error } = await db
+      .from("projects")
+      .delete()
+      .eq("id", project.id);
+
+    if (error) throw error;
+
+    // Remove file from Storage
+    if (project.storage_path) {
+
+      const { error: storageError } = await db.storage
+        .from(BUCKET)
+        .remove([project.storage_path]);
+
+      if (storageError) {
+        alert("Project deleted, but file cleanup failed: " +
+          storageError.message);
+      }
+    }
+
+    await loadProjects();
+
+  } catch (error) {
+    alert("Delete failed: " + error.message);
+  }
+}
+
+
+/* =====================================
+   LOGOUT
+===================================== */
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  window.location.replace("admin-login.html");
+});
+
+
+/* =====================================
+   START DASHBOARD
+===================================== */
+
+async function startDashboard() {
+
+  const allowed = await checkAdmin();
+
+  if (!allowed) return;
+
+  await loadProjects();
+
+}
+
+startDashboard();
+
+</script>
+
+</body>
+</html>
