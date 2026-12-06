@@ -1,30 +1,33 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Sharafat Abbas | Professional Graphic Designer</title>
-    <link rel="stylesheet" href="style.css">
+
+<!-- CSS CONNECTION -->
+<link rel="stylesheet" href="style.css">
 
 <meta name="description" content="Sharafat Abbas - Professional Graphic Designer, Logo Designer and Freelancer.">
 
 <meta name="keywords" content="Sharafat Abbas, Graphic Designer, Logo Designer, Freelancer, Branding, Photoshop, Ceramic Tile Design">
 
 <meta name="author" content="Sharafat Abbas">
+
 <meta name="theme-color" content="#F5EBD9">
 
+<!-- GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
 <!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<!-- PORTFOLIO JAVASCRIPT -->
-<script src="script.js"></script>
 </head>
 
 <body>
@@ -36,16 +39,27 @@
 <div class="nav-inner">
 
 <a href="#home" class="brand">
+
 <div class="brand-logo">SA</div>
+
 <div>
 <strong>SHARAFAT.</strong>
 <small>CREATIVE PORTFOLIO</small>
 </div>
+
 </a>
 
-<button class="menu-toggle" id="menuToggle"
-type="button" aria-label="Open menu"
-aria-expanded="false" aria-controls="navMenu">☰</button>
+<button
+class="menu-toggle"
+id="menuToggle"
+type="button"
+aria-label="Open menu"
+aria-expanded="false"
+aria-controls="navMenu">
+
+☰
+
+</button>
 
 <nav class="nav-menu" id="navMenu">
 
@@ -55,11 +69,17 @@ aria-expanded="false" aria-controls="navMenu">☰</button>
 <a href="#services">Services</a>
 <a href="#portfolio">Portfolio</a>
 <a href="#experience">Experience</a>
-    <a href="admin-login.html" class="admin-login-btn">
-  Admin Login ↗
-<a href="#contact" class="nav-btn">Hire Me ↗</a>
+
+<a href="admin-login.html" class="admin-login-btn">
+Admin Login ↗
+</a>
+
+<a href="#contact" class="nav-btn">
+Hire Me ↗
+</a>
 
 </nav>
+
 </div>
 </header>
 
@@ -119,6 +139,7 @@ Let's Work Together
 </div>
 
 </div>
+
 </div>
 
 
@@ -133,9 +154,11 @@ alt="Sharafat Abbas Graphic Designer">
 </div>
 
 <div class="floating-card">
+
 <span class="green-dot"></span>
 Graphic Designer
 <small>Creative Professional</small>
+
 </div>
 
 <div class="round-text">
@@ -143,6 +166,7 @@ CREATIVITY • DESIGN • IDENTITY •
 </div>
 
 </div>
+
 </div>
 </section>
 
@@ -312,6 +336,7 @@ digital tools and online business.
 </div>
 
 </div>
+
 </div>
 </section>
 
@@ -405,79 +430,81 @@ Explore my professional services and choose the one you need.
 </a>
 
 </div>
+
 </div>
 </section>
 
-<!-- PORTFOLIO SECTION -->
 
+<!-- PORTFOLIO SECTION -->
 
 <section class="section portfolio-section" id="portfolio">
 
-  <div class="container">
+<div class="container">
 
-    <div class="section-heading reveal">
+<div class="section-heading reveal">
 
-      <p class="section-tag">04 / SELECTED WORK</p>
+<p class="section-tag">04 / SELECTED WORK</p>
 
-      <h2>
-        My <span class="gold">Portfolio.</span>
-      </h2>
+<h2>
+My <span class="gold">Portfolio.</span>
+</h2>
 
-      <p>Explore creative projects by category.</p>
+<p>Explore creative projects by category.</p>
 
-    </div>
+</div>
 
-    <!-- PORTFOLIO FILTERS -->
 
-    <div class="portfolio-filters reveal">
+<!-- PORTFOLIO FILTERS -->
 
-      <button type="button" class="filter-btn active" data-filter="all">
-        All Projects
-      </button>
+<div class="portfolio-filters reveal">
 
-      <button type="button" class="filter-btn" data-filter="logo">
-        Logo
-      </button>
+<button type="button" class="filter-btn active" data-filter="all">
+All Projects
+</button>
 
-      <button type="button" class="filter-btn" data-filter="graphic">
-        Graphic Design
-      </button>
+<button type="button" class="filter-btn" data-filter="logo">
+Logo
+</button>
 
-      <button type="button" class="filter-btn" data-filter="thumbnail">
-        Thumbnails
-      </button>
+<button type="button" class="filter-btn" data-filter="graphic">
+Graphic Design
+</button>
 
-      <button type="button" class="filter-btn" data-filter="photo">
-        Photo Editing
-      </button>
+<button type="button" class="filter-btn" data-filter="thumbnail">
+Thumbnails
+</button>
 
-      <button type="button" class="filter-btn" data-filter="tile">
-        Tile Design
-      </button>
+<button type="button" class="filter-btn" data-filter="photo">
+Photo Editing
+</button>
 
-    </div>
+<button type="button" class="filter-btn" data-filter="tile">
+Tile Design
+</button>
 
-    <!-- 
-      IMPORTANT:
-      JavaScript Supabase se projects load karega.
-      Har category ka sirf ONE cover card banega.
-      Baqi images usi category ki gallery mein hongi.
-    -->
+</div>
 
-    <div
-      class="portfolio-grid"
-      id="portfolioGrid"
-      aria-live="polite"
-    >
 
-      <div class="portfolio-loading">
-        Loading portfolio projects...
-      </div>
+<!--
+IMPORTANT:
+JavaScript Supabase se projects load karega.
+Har category ka sirf ONE card banega.
+First image = Category Cover.
+Remaining images = Category Gallery.
+-->
 
-    </div>
+<div
+class="portfolio-grid"
+id="portfolioGrid"
+aria-live="polite">
 
-  </div>
+<div class="portfolio-loading">
+Loading portfolio projects...
+</div>
 
+</div>
+
+</div>
 </section>
 
 
@@ -629,8 +656,6 @@ budget. Your request will be prepared for WhatsApp.
 </div>
 
 
-<!-- WHATSAPP CONTACT BUTTON -->
-
 <a
 href="https://wa.me/923484228802"
 class="btn btn-dark contact-action"
@@ -643,8 +668,6 @@ Contact Me on WhatsApp ↗
 </a>
 
 
-<!-- GMAIL CONTACT BUTTON -->
-
 <a
 href="https://mail.google.com/mail/?view=cm&fs=1&to=sharafatabbas575@gmail.com"
 class="btn btn-outline contact-action"
@@ -656,7 +679,6 @@ Email Me ↗
 
 </a>
 
-
 </div>
 
 
@@ -665,7 +687,6 @@ Email Me ↗
 <form id="projectForm" class="contact-form reveal">
 
 <h3>Project Request Form</h3>
-
 
 <label for="clientName">Your Name</label>
 
@@ -683,7 +704,6 @@ required>
 <select id="serviceType" name="serviceType" required>
 
 <option value="">Choose a service</option>
-
 <option>Graphic Designing</option>
 <option>Logo Designing & Branding</option>
 <option>YouTube Thumbnail Design</option>
@@ -713,7 +733,6 @@ required></textarea>
 <select id="budget" name="budget" required>
 
 <option value="">Select your budget</option>
-
 <option>PKR 1,500 - 5,000</option>
 <option>PKR 5,000 - 10,000</option>
 <option>PKR 10,000 - 20,000</option>
@@ -734,9 +753,7 @@ placeholder="e.g. 5 days">
 
 
 <button type="submit" class="btn btn-dark submit-btn">
-
 Send Project Request on WhatsApp ↗
-
 </button>
 
 <p class="form-note">
@@ -787,13 +804,15 @@ Sharafat Abbas. All Rights Reserved.
 </footer>
 
 
+<!--
+GALLERY:
+Created dynamically by script.js.
+Do not add another portfolioGallery element here.
+-->
 
-<!-- PORTFOLIO GALLERY / LIGHTBOX (created and controlled by script.js) -->
-<div class="portfolio-gallery" id="portfolioGallery" aria-hidden="true"></div>
+<!-- JAVASCRIPT CONNECTION: ONLY ONCE -->
 
-<!-- JAVASCRIPT FILE -->
-
-<script type="module" src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
-</html>
+    </html>
