@@ -405,90 +405,74 @@ Explore my professional services and choose the one you need.
 
 <!-- PORTFOLIO SECTION -->
 
+
 <section class="section portfolio-section" id="portfolio">
 
-<div class="container">
+  <div class="container">
 
-<div class="section-heading reveal">
+    <div class="section-heading reveal">
 
-<p class="section-tag">04 / SELECTED WORK</p>
+      <p class="section-tag">04 / SELECTED WORK</p>
 
-<h2>
-My <span class="gold">Portfolio.</span>
-</h2>
+      <h2>
+        My <span class="gold">Portfolio.</span>
+      </h2>
 
-<p>Explore creative projects by category.</p>
+      <p>Explore creative projects by category.</p>
 
-</div>
+    </div>
 
+    <!-- PORTFOLIO FILTERS -->
 
-<div class="portfolio-filters reveal">
+    <div class="portfolio-filters reveal">
 
-<button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+      <button type="button" class="filter-btn active" data-filter="all">
+        All Projects
+      </button>
 
-<button type="button" class="filter-btn" data-filter="logo">Logo</button>
+      <button type="button" class="filter-btn" data-filter="logo">
+        Logo
+      </button>
 
-<button type="button" class="filter-btn" data-filter="graphic">Graphic Design</button>
+      <button type="button" class="filter-btn" data-filter="graphic">
+        Graphic Design
+      </button>
 
-<button type="button" class="filter-btn" data-filter="thumbnail">Thumbnails</button>
+      <button type="button" class="filter-btn" data-filter="thumbnail">
+        Thumbnails
+      </button>
 
-<button type="button" class="filter-btn" data-filter="photo">Photo Editing</button>
+      <button type="button" class="filter-btn" data-filter="photo">
+        Photo Editing
+      </button>
 
-<button type="button" class="filter-btn" data-filter="tile">Tile Design</button>
+      <button type="button" class="filter-btn" data-filter="tile">
+        Tile Design
+      </button>
 
-</div>
+    </div>
 
+    <!-- 
+      IMPORTANT:
+      JavaScript Supabase se projects load karega.
+      Har category ka sirf ONE cover card banega.
+      Baqi images usi category ki gallery mein hongi.
+    -->
 
-<div class="portfolio-grid" id="portfolioGrid">
-
-<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="logo">
-<div class="portfolio-placeholder">
-    <img
-      src="https://pnjmllbzemczybbjylgm.supabase.co/storage/v1/object/public/portfolio-images/6f1509fb-7fd5-48a9-bcb7-7d671c4d7af7/1796359363029_file_00000000b9148211ad4bf87c9b9e82f5.png"
-      alt="Premium Logo Design"
+    <div
+      class="portfolio-grid"
+      id="portfolioGrid"
+      aria-live="polite"
     >
-  
+
+      <div class="portfolio-loading">
+        Loading portfolio projects...
+      </div>
+
+    </div>
+
   </div>
-  <div class="portfolio-info">
-    <h3>Premium Logo Design</h3>
-    <span>Logo Design & Brand Identity</span>
-  </div>
-</div>
 
-<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="thumbnail">
-<div class="portfolio-placeholder">▶</div>
-<div class="portfolio-info">
-<h3>YouTube Thumbnail</h3>
-<span>Thumbnail Design</span>
-</div>
-</div>
-
-<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="photo">
-<div class="portfolio-placeholder">◇</div>
-<div class="portfolio-info">
-<h3>Photo Editing Project</h3>
-<span>Photo Editing</span>
-</div>
-</div>
-
-<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="tile">
-<div class="portfolio-placeholder">▦</div>
-<div class="portfolio-info">
-<h3>Ceramic Tile Concept</h3>
-<span>Tile Design</span>
-</div>
-</div>
-
-<div class="portfolio-item reveal" tabindex="0" role="button" aria-label="Open portfolio gallery" data-category="graphic">
-<div class="portfolio-placeholder">✧</div>
-<div class="portfolio-info">
-<h3>Digital Creative Artwork</h3>
-<span>Digital Design</span>
-</div>
-</div>
-
-</div>
-</div>
 </section>
 
 
