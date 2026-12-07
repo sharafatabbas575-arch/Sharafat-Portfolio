@@ -1075,6 +1075,7 @@ My <span class="gold">Portfolio.</span>
 <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
 
 <button type="button" class="filter-btn" data-filter="logo">Logo</button>
+<button type="button" class="filter-btn" data-filter="brand">Brand Identity</button>
 
 <button type="button" class="filter-btn" data-filter="graphic">Graphic Design</button>
 
@@ -1508,6 +1509,7 @@ Sharafat Abbas. All Rights Reserved.
               <select id="category" required>
                 <option value="">Select Category</option>
                 <option value="logo">Logo Design</option>
+                <option value="brand">Brand Identity</option>
                 <option value="graphic">Graphic Design</option>
                 <option value="thumbnail">YouTube Thumbnail</option>
                 <option value="photo">Photo Editing</option>
@@ -1599,6 +1601,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const categories = {
     logo: "Logo Design",
+    brand: "Brand Identity",
     graphic: "Graphic Design",
     thumbnail: "YouTube Thumbnails",
     photo: "Photo Editing",
@@ -1645,6 +1648,10 @@ document.addEventListener("DOMContentLoaded", () => {
       logos: "logo",
       "logo design": "logo",
       "logo designing": "logo",
+
+      brand: "brand",
+      "brand identity": "brand",
+      branding: "brand",
 
       graphic: "graphic",
       graphics: "graphic",
@@ -2315,8 +2322,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const initial = document.createElement("span");
 
-        initial.textContent =
-          projects.length > 0 ? "PDF" : category[0].toUpperCase();
+        initial.textContent = category[0].toUpperCase();
 
         placeholder.appendChild(initial);
 
@@ -2670,7 +2676,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ----- Live Preview ----- */
-  const categoryLabels = { logo: "Logo Design", graphic: "Graphic Design", thumbnail: "YouTube Thumbnail", photo: "Photo Editing", tile: "Tile Design", document: "Documents", other: "Other" };
+  const categoryLabels = { logo: "Logo Design", brand: "Brand Identity", graphic: "Graphic Design", thumbnail: "YouTube Thumbnail", photo: "Photo Editing", tile: "Tile Design", document: "Documents", other: "Other" };
   function updatePreview(existingUrl) {
     const title = $("#title").value.trim();
     const category = $("#category").value;
