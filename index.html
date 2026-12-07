@@ -714,6 +714,17 @@ body{font-size:17px;line-height:1.75;background-image:radial-gradient(rgba(16,27
 .nav-menu a:hover,#navMenu a:hover{color:#a9832e}
 .nav-menu a.active:hover,#navMenu a.active:hover{background:linear-gradient(135deg,#a9832e,#7d5f1d)}
 
+/* ===== Portfolio cards: big like Services cards (cover big, gallery stays small) ===== */
+.portfolio-grid{grid-template-columns:repeat(2,1fr);gap:28px}
+.portfolio-placeholder{height:360px;font-size:110px}
+.portfolio-info{padding:28px 26px 30px}
+.portfolio-info h3{font-size:22px;margin-bottom:6px}
+.portfolio-info p{font-size:14px;font-weight:800;color:var(--gold)}
+@media(max-width:500px){
+  .portfolio-grid{grid-template-columns:1fr}
+  .portfolio-placeholder{height:300px}
+}
+
 </style>
 </head>
 <body>
