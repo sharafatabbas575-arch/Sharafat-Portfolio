@@ -2276,7 +2276,9 @@ document.addEventListener("DOMContentLoaded", () => {
         normalizeCategory(project.category) === category
       );
 
-      const firstProject = projects[0];
+      const firstImageProject = projects.find(project =>
+        project.media_type === "image"
+      );
 
       const card = document.createElement("article");
 
@@ -2295,12 +2297,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       placeholder.className = "portfolio-placeholder";
 
-      if (firstProject) {
+      if (firstImageProject) {
 
         const img = document.createElement("img");
 
-        img.src = firstProject.file_url;
-        img.alt = firstProject.title || title;
+        img.src = firstImageProject.file_url;
+        img.alt = firstImageProject.title || title;
         img.loading = "lazy";
 
         img.addEventListener("error", () => {
@@ -2313,7 +2315,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const initial = document.createElement("span");
 
-        initial.textContent = category[0].toUpperCase();
+        initial.textContent =
+          projects.length > 0 ? "PDF" : category[0].toUpperCase();
 
         placeholder.appendChild(initial);
 
