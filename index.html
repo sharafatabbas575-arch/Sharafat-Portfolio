@@ -667,6 +667,48 @@ body.gallery-open { overflow: hidden; }
 .project-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #57401e22}
 .project-info h3{font:700 17px 'Playfair Display',serif}
 
+/* ===== Professional redesign: midnight navy + champagne gold ===== */
+:root{--bg:#f6f3ec;--white:#fffdf8;--cream:#ece4cf;--gold:#a9832e;--gold2:#d9bc72;--dark:#101b26;--text:#565349;--border:rgba(16,27,38,.14);--shadow:0 18px 50px rgba(16,27,38,.12)}
+body{font-size:17px;line-height:1.75;background-image:radial-gradient(rgba(16,27,38,.055) 1px,transparent 1.3px);background-size:24px 24px}
+.navbar{background:rgba(255,253,248,.96);box-shadow:0 10px 30px rgba(16,27,38,.08)}
+.brand strong{font-size:17px;letter-spacing:2px}
+.brand small{font-size:10px;letter-spacing:2.5px}
+.nav-menu a{font-size:13px;padding:12px 14px}
+.nav-menu .nav-btn{background:linear-gradient(135deg,#101b26,#2b3d4f);padding:13px 24px;font-size:13px}
+.nav-menu .nav-btn:hover{background:linear-gradient(135deg,#a9832e,#7d5f1d)}
+.section{padding-top:90px;padding-bottom:90px}
+.skills-section,.portfolio-section,.contact-section{background-image:repeating-linear-gradient(45deg,rgba(169,131,46,.045) 0 2px,transparent 2px 16px)}
+.section-tag{font-size:12px;letter-spacing:3px;padding:8px 16px;border-radius:30px;background:#f1e8cf}
+.section-heading h2,.about-content h2,.contact-copy h2{font-size:clamp(38px,5.2vw,56px);letter-spacing:-1px}
+.section-heading>p:last-child{font-size:16px;line-height:1.8}
+.eyebrow{font-size:11px;letter-spacing:2px;padding:11px 18px}
+.hero-intro{font-size:12px;letter-spacing:3px}
+.hero h1{font-size:clamp(48px,6.4vw,82px)}
+.hero-text{font-size:17px;line-height:1.9;max-width:560px}
+.hero{background-image:linear-gradient(120deg,rgba(246,243,236,.92),rgba(238,230,205,.80) 55%,rgba(255,253,248,.66)),repeating-linear-gradient(115deg,rgba(255,255,255,.10) 0 1px,transparent 1px 26px),url("hero-bg.jpg")}
+.btn{padding:16px 28px;font-size:14px;border-radius:12px}
+.hero-mini strong{font-size:14px}
+.hero-mini span{font-size:12px}
+.about-content>p:not(.section-tag){font-size:16px;line-height:1.9}
+.photo-caption{font-size:14px}
+.photo-caption span{font-size:10px}
+.signature{font-size:34px}
+.tags span{font-size:11px;padding:9px 14px}
+.skill-card{padding:30px 26px}
+.skill-card h3{font-size:19px}
+.skill-card p{font-size:15px;line-height:1.75}
+.filter-btn{padding:12px 20px;font-size:12px;letter-spacing:.5px}
+.filter-btn:hover,.filter-btn.active{background:linear-gradient(135deg,#101b26,#2b3d4f)}
+.portfolio-item{border-radius:20px;border:1px solid rgba(16,27,38,.10);box-shadow:0 14px 34px rgba(16,27,38,.10)}
+.portfolio-item:hover{transform:translateY(-8px)}
+.portfolio-info{padding:22px 22px 24px}
+.portfolio-info h3{font-size:18px}
+.portfolio-info span{font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.portfolio-info p{font-size:13px;color:var(--text)}
+.gallery-section-title{font-size:24px;color:#101b26;border-bottom-color:#d9bc72}
+.dash-topbar{background:linear-gradient(120deg,#101b26,#2b3d4f 60%,#7d5f1d)}
+.dbtn.gold{background:linear-gradient(135deg,#c6a15b,#7d5f1d)}
+
 </style>
 </head>
 <body>
@@ -1075,7 +1117,6 @@ My <span class="gold">Portfolio.</span>
 <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
 
 <button type="button" class="filter-btn" data-filter="logo">Logo</button>
-<button type="button" class="filter-btn" data-filter="brand">Brand Identity</button>
 
 <button type="button" class="filter-btn" data-filter="graphic">Graphic Design</button>
 
@@ -1509,7 +1550,6 @@ Sharafat Abbas. All Rights Reserved.
               <select id="category" required>
                 <option value="">Select Category</option>
                 <option value="logo">Logo Design</option>
-                <option value="brand">Brand Identity</option>
                 <option value="graphic">Graphic Design</option>
                 <option value="thumbnail">YouTube Thumbnail</option>
                 <option value="photo">Photo Editing</option>
@@ -1601,7 +1641,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const categories = {
     logo: "Logo Design",
-    brand: "Brand Identity",
     graphic: "Graphic Design",
     thumbnail: "YouTube Thumbnails",
     photo: "Photo Editing",
@@ -1649,9 +1688,6 @@ document.addEventListener("DOMContentLoaded", () => {
       "logo design": "logo",
       "logo designing": "logo",
 
-      brand: "brand",
-      "brand identity": "brand",
-      branding: "brand",
 
       graphic: "graphic",
       graphics: "graphic",
@@ -2676,7 +2712,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ----- Live Preview ----- */
-  const categoryLabels = { logo: "Logo Design", brand: "Brand Identity", graphic: "Graphic Design", thumbnail: "YouTube Thumbnail", photo: "Photo Editing", tile: "Tile Design", document: "Documents", other: "Other" };
+  const categoryLabels = { logo: "Logo Design", graphic: "Graphic Design", thumbnail: "YouTube Thumbnail", photo: "Photo Editing", tile: "Tile Design", document: "Documents", other: "Other" };
   function updatePreview(existingUrl) {
     const title = $("#title").value.trim();
     const category = $("#category").value;
