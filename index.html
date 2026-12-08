@@ -113,18 +113,26 @@ img{display:block;max-width:100%}
 /* SERVICES */
 .services-section{background:var(--white)}
 .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.service-card{position:relative;min-height:270px;padding:25px 21px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#fffefa,#f7efdf);overflow:hidden;box-shadow:0 7px 22px #57401e0b;transition:var(--transition)}
-.service-card:before{content:"";position:absolute;right:-80px;top:-80px;width:150px;height:150px;background:#e7c77e25;border-radius:50%;transition:.6s}
-.service-card:after{content:"";position:absolute;bottom:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#c69a43,#f1d99d);transition:.5s}
-.service-card:hover{transform:translateY(-10px);background:white;border-color:#c69a4380;box-shadow:var(--shadow)}
+.service-card{position:relative;min-height:270px;padding:0;display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#fffefa,#f7efdf);overflow:hidden;box-shadow:0 7px 22px #57401e0b;cursor:pointer;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .5s ease,border-color .35s ease,background .35s ease}
+.service-card:before{content:"";position:absolute;right:-80px;top:-80px;width:150px;height:150px;background:#e7c77e25;border-radius:50%;transition:.6s;z-index:1;pointer-events:none}
+.service-card:after{content:"";position:absolute;bottom:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#c69a43,#f1d99d);transition:.5s;z-index:2}
+.service-card:hover{transform:translateY(-12px);background:white;border-color:#c69a4380;box-shadow:0 22px 45px rgba(65,48,22,.16)}
 .service-card:hover:before{transform:scale(2.4)}
 .service-card:hover:after{width:100%}
-.service-card>span{position:absolute;right:20px;top:19px;font-size:11px;color:var(--gold);font-weight:900}
-.service-icon{width:49px;height:49px;display:grid;place-items:center;background:linear-gradient(135deg,#f2e2bc,#e5c987);border-radius:14px;color:#96702c;font-size:23px;margin-bottom:18px;transition:var(--transition)}
+.service-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.service-card>span{position:absolute;right:12px;top:12px;z-index:3;font-size:11px;color:var(--gold2);font-weight:900;letter-spacing:1px;background:rgba(16,27,38,.88);padding:5px 11px;border-radius:20px}
+.service-media{height:150px;overflow:hidden;position:relative;flex:none}
+.service-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.service-card:hover .service-media img{transform:scale(1.09)}
+.service-body{padding:20px 21px 24px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.service-icon{width:49px;height:49px;display:grid;place-items:center;background:linear-gradient(135deg,#f2e2bc,#e5c987);border-radius:14px;color:#96702c;font-size:23px;margin-bottom:16px;transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .35s ease,color .35s ease}
 .service-card:hover .service-icon{background:var(--gold);color:white;transform:rotate(-10deg) scale(1.1)}
 .service-card h3{font-size:15px;font-weight:900;margin-bottom:9px;position:relative}
-.service-card p{font-size:11px;line-height:1.9;color:var(--text);margin-bottom:17px;position:relative}
-.service-card b{margin-top:auto;color:var(--gold);font-size:10px;position:relative}
+.service-card p{font-size:11px;line-height:1.9;color:var(--text);position:relative}
+.service-card:active{transform:translateY(-4px) scale(.985)}
+.service-card.pop{animation:card-pop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes card-pop{0%{transform:translateY(-12px) scale(1)}35%{transform:translateY(-19px) scale(1.02)}100%{transform:translateY(-12px) scale(1)}}
+@media (prefers-reduced-motion:reduce){.service-card,.service-card .service-media img,.service-card .service-icon{transition:none!important;animation:none!important}}
 /* PORTFOLIO */
 .portfolio-section{background:linear-gradient(140deg,#f7f0e3,#fffaf1)}
 .portfolio-filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:35px}
@@ -1041,69 +1049,85 @@ Explore my professional services and choose the one you need.
 
 <div class="services-grid">
 
-<a href="#contact" class="service-card reveal">
+<article class="service-card reveal" tabindex="0">
 <span>01</span>
+<div class="service-media"><img src="https://qdhowqjuebbftgdbzjdj.supabase.co/storage/v1/object/public/portfolio-assets/projects/32c6be62-d5cd-4dbd-a3f3-68851128f3f2-graphic-03-concert-flyer.jpg" alt="The Midnight Strings concert flyer — graphic design by Sharafat Abbas" loading="lazy"></div>
+<div class="service-body">
 <div class="service-icon">✳</div>
 <h3>Graphic Designing</h3>
 <p>Social media posts, banners, flyers, advertisements and creative graphics.</p>
-<b>Request This Service ↗</b>
-</a>
+</div>
+</article>
 
-<a href="#contact" class="service-card reveal">
+<article class="service-card reveal" tabindex="0">
 <span>02</span>
+<div class="service-media"><img src="https://qdhowqjuebbftgdbzjdj.supabase.co/storage/v1/object/public/portfolio-assets/projects/74d04ac5-29ac-4c0a-b4f4-5bf2d736b1c8-logo-03-maison-elise.jpg" alt="Maison Elise luxury monogram logo design" loading="lazy"></div>
+<div class="service-body">
 <div class="service-icon">◈</div>
 <h3>Logo Designing</h3>
 <p>Modern, minimal, luxury and professional logo design with brand identity.</p>
-<b>Request This Service ↗</b>
-</a>
+</div>
+</article>
 
-<a href="#contact" class="service-card reveal">
+<article class="service-card reveal" tabindex="0">
 <span>03</span>
+<div class="service-media"><img src="https://qdhowqjuebbftgdbzjdj.supabase.co/storage/v1/object/public/portfolio-assets/projects/a86b43b2-82b9-4566-bfeb-2d2a62c50280-thumbnail-04-never-give-up.jpg" alt="Never Give Up motivational YouTube thumbnail" loading="lazy"></div>
+<div class="service-body">
 <div class="service-icon">▣</div>
 <h3>YouTube Thumbnails</h3>
 <p>Attractive thumbnails designed to make videos stand out.</p>
-<b>Request This Service ↗</b>
-</a>
+</div>
+</article>
 
-<a href="#contact" class="service-card reveal">
+<article class="service-card reveal" tabindex="0">
 <span>04</span>
+<div class="service-media"><img src="https://qdhowqjuebbftgdbzjdj.supabase.co/storage/v1/object/public/portfolio-assets/projects/eaf776b3-3343-46f6-894c-50338ac19d3c-photo-02-landscape-grade.jpg" alt="Mountain lake photo before and after colour grading" loading="lazy"></div>
+<div class="service-body">
 <div class="service-icon">▧</div>
 <h3>Photo Editing</h3>
 <p>Professional photo enhancement, retouching and image editing.</p>
-<b>Request This Service ↗</b>
-</a>
+</div>
+</article>
 
-<a href="#contact" class="service-card reveal">
+<article class="service-card reveal" tabindex="0">
 <span>05</span>
+<div class="service-media"><img src="https://qdhowqjuebbftgdbzjdj.supabase.co/storage/v1/object/public/portfolio-assets/projects/9cbb42f5-c5b7-4b3b-9064-559abe3a4cc8-thumbnail-01-earn-online.jpg" alt="How to Earn Online video thumbnail" loading="lazy"></div>
+<div class="service-body">
 <div class="service-icon">▶</div>
 <h3>Video Editing</h3>
 <p>Reels, short videos, promotional clips and social media editing.</p>
-<b>Request This Service ↗</b>
-</a>
+</div>
+</article>
 
-<a href="#contact" class="service-card reveal">
+<article class="service-card reveal" tabindex="0">
 <span>06</span>
+<div class="service-media"><img src="https://qdhowqjuebbftgdbzjdj.supabase.co/storage/v1/object/public/portfolio-assets/projects/b73e04ed-51d4-46a1-9275-0a540ceba672-photo-03-product-retouch.jpg" alt="Amber perfume product photo retouched for e-commerce" loading="lazy"></div>
+<div class="service-body">
 <div class="service-icon">▤</div>
 <h3>Amazon / Walmart / eBay</h3>
 <p>Marketplace support, product information and e-commerce tasks.</p>
-<b>Request This Service ↗</b>
-</a>
+</div>
+</article>
 
-<a href="#contact" class="service-card reveal">
+<article class="service-card reveal" tabindex="0">
 <span>07</span>
+<div class="service-media"><img src="https://qdhowqjuebbftgdbzjdj.supabase.co/storage/v1/object/public/portfolio-assets/projects/e45b0a29-93b5-4031-8433-f3e2456b3e65-graphic-04-quote-poster.jpg" alt="Minimal typography quote poster design" loading="lazy"></div>
+<div class="service-body">
 <div class="service-icon">⌘</div>
 <h3>Data Entry</h3>
 <p>Data organization, Excel sheets, typing and information management.</p>
-<b>Request This Service ↗</b>
-</a>
+</div>
+</article>
 
-<a href="#contact" class="service-card reveal">
+<article class="service-card reveal" tabindex="0">
 <span>08</span>
+<div class="service-media"><img src="https://qdhowqjuebbftgdbzjdj.supabase.co/storage/v1/object/public/portfolio-assets/projects/f457881a-ab3b-4a27-91c6-d83cafddd224-tile-03-floral-damask.jpg" alt="Navy and gold floral damask ceramic tile pattern" loading="lazy"></div>
+<div class="service-body">
 <div class="service-icon">✧</div>
 <h3>Ceramic Tile Designing</h3>
 <p>Creative tile patterns, surface designs and decorative concepts.</p>
-<b>Request This Service ↗</b>
-</a>
+</div>
+</article>
 
 </div>
 </div>
@@ -2637,6 +2661,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     heroVisual.addEventListener("mouseleave", () => { heroVisual.style.transform = ""; });
   }
+  /* Service cards: elastic pop on click/Enter/Space (cards navigate nowhere) */
+  document.querySelectorAll(".service-card").forEach(card => {
+    const pop = () => { card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop"); };
+    card.addEventListener("click", pop);
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pop(); }
+    });
+    card.addEventListener("animationend", () => card.classList.remove("pop"));
+  });
 });
 
 </script>
