@@ -766,6 +766,22 @@ body{font-size:17px;line-height:1.75;background-image:radial-gradient(rgba(16,27
  .gallery-panel{width:100%}
 }
 
+/* ===== Category gallery restore 2026-12-10 =====
+   Main grid = 5 category cards. Gallery = that category only,
+   exactly 3 designs per row (incl. phone), full frame, uncropped. */
+.gallery-grid-inner{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.gallery-tile img{object-fit:contain!important}
+@media(max-width:800px){
+ .gallery-grid-inner{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
+}
+@media(max-width:500px){
+ .portfolio-grid{grid-template-columns:1fr!important;gap:16px}
+ .gallery-grid-inner{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+ .gallery-panel{width:100%;padding:18px 12px}
+ .gallery-tile span{font-size:10px;padding:7px 6px;line-height:1.35}
+ .gallery-section-title{font-size:20px}
+}
+
 </style>
 </head>
 <body>
@@ -2397,9 +2413,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const gridProjects = builtinProjects.length ? builtinProjects : allProjects;
     portfolioGrid.replaceChildren();
 
-    gridProjects.forEach(project => {
+    /* Main grid shows ONE card per category only.
+       All projects live inside that category's gallery,
+       opened by clicking the category card / View Photos. */
+    const categoryCards = Object.keys(categories)
+      .map(category => {
+        const projects = gridProjects.filter(
+          p => normalizeCategory(p.category) === category
+        );
+        return projects.length
+          ? { category, project: projects[0], count: projects.length }
+          : null;
+      })
+      .filter(Boolean);
 
-      const category = normalizeCategory(project.category);
+    categoryCards.forEach(({ category, project, count }) => {
+
       const title = categories[category] || category;
 
       const card = document.createElement("article");
@@ -2427,9 +2456,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const info = document.createElement("div");
       info.className = "portfolio-info";
       const heading = document.createElement("h3");
-      heading.textContent = project.title || title;
+      heading.textContent = title;
       const subtitle = document.createElement("p");
-      subtitle.textContent = title;
+      subtitle.textContent = `${count} Projects — View Photos`;
       info.append(heading, subtitle);
       card.append(placeholder, info);
 
